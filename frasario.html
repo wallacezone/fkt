@@ -39,13 +39,7 @@ header p{margin-top:6px}
 #lista button,#lista div{width:100%;border:0;border-radius:0;text-align:start;padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:20px}
 #lista button{font-weight:700}#lista button:hover{background:var(--panel)}#lista div{color:var(--soft)}
 #lista small{font-size:15px;font-weight:400;flex:none}
-.tag{background:var(--warn);color:var(--warnink);border-radius:6px;padding:2px 9px;font-size:15px;font-weight:400}
-.tag.ok{background:var(--on);color:var(--onink)}
-.blocco{background:var(--warn);color:var(--warnink);border-radius:10px;padding:12px 14px;margin-top:16px;font-weight:700}
 #piede{padding-block:18px 40px;display:grid;gap:12px}
-#conto{color:var(--soft);font-size:16px}
-#dati{display:flex;flex-wrap:wrap;gap:8px}
-#esitodati{font-size:16px}
 
 #scheda{padding-bottom:24px}
 fieldset{border:0;margin:16px 0 0;padding:0}legend{padding:0 0 6px;font-weight:700}
@@ -53,14 +47,12 @@ fieldset{border:0;margin:16px 0 0;padding:0}legend{padding:0 0 6px;font-weight:7
 #avviso{background:var(--warn);color:var(--warnink);border-radius:10px;padding:12px 14px;margin-top:10px;font-weight:700}
 #nota{color:var(--soft);font-size:16px;margin-top:8px}
 #info ul{margin:0;padding-inline-start:22px}#info li{margin-bottom:8px}
-#approva{margin-top:12px;width:100%}
 #barra{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 14px;z-index:2}
 #copia{width:100%;min-height:58px;background:var(--on);color:var(--onink);border:0;font-size:21px;font-weight:700}
 #copia.att{background:var(--warn);color:var(--warnink)}
-#esito{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:8px}
+#esito{padding-bottom:8px;font-weight:700}
 .fonte{color:var(--soft);font-size:16px}
 
-header .tag.ok{background:#d7f0ee;color:#0a3f43}
 
 #avvertenza{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding-block:18px 28px}
 #avvertenza strong{color:var(--ink)}
@@ -85,19 +77,14 @@ header .tag.ok{background:#d7f0ee;color:#0a3f43}
 <header><div class="in" id="testa">
 <button id="indietro" type="button" hidden>Tutti i quadri</button>
 <h1 id="titolo">Frasario fisioterapia</h1>
-<p id="sotto" hidden></p>
 <input id="cerca" type="search" placeholder="Cerca un quadro" aria-label="Cerca un quadro" autocomplete="off" autofocus>
 </div></header>
 
 <main id="home">
-<p class="blocco archivio" role="status" hidden></p>
 <div id="filtri" class="chips" role="group" aria-label="Distretto"></div>
 <ul id="lista"></ul>
 <div id="piede">
 <p class="tasti">Tastiera: scrivi per cercare, <kbd>Invio</kbd> apre il primo quadro, <kbd>↓</kbd> <kbd>↑</kbd> scorrono l'elenco.</p>
-<p id="conto"></p>
-<div id="dati"><button id="esporta" type="button">Esporta dati</button><button id="importa" type="button">Importa dati</button><input id="file" type="file" accept=".json,application/json" hidden></div>
-<p id="esitodati" role="status"></p>
 </div>
 </main>
 
@@ -109,7 +96,7 @@ header .tag.ok{background:#d7f0ee;color:#0a3f43}
 <textarea id="testo" aria-label="Testo da copiare" spellcheck="false"></textarea>
 <p id="nota"></p>
 <div id="barra"><div class="in">
-<div id="esito" role="status" hidden><span id="esitot"></span><button id="riscritto" type="button">L'ho riscritto da capo</button></div>
+<div id="esito" role="status" hidden><span id="esitot"></span></div>
 <button id="copia" type="button">Copia</button>
 </div></div>
 <p class="tasti" style="margin-top:8px">Tastiera: <kbd>Tab</kbd> tra i gruppi, <kbd>←</kbd> <kbd>→</kbd> nel gruppo, <kbd>Ctrl</kbd>+<kbd>Invio</kbd> copia, <kbd>Esc</kbd> torna all'elenco.</p>
@@ -120,7 +107,6 @@ header .tag.ok{background:#d7f0ee;color:#0a3f43}
 <section><h2>Prima di prescrivere</h2><ul id="medico"></ul></section>
 <section><h2>Dove le fonti divergono</h2><ul id="diverge"></ul></section>
 <section><h2>Fonti</h2><p class="fonte">Non entrano nel testo copiato.</p><ul id="fonti"></ul></section>
-<section><h2>Stato del testo</h2><p id="stato"></p><p class="blocco archivio" hidden></p><button id="approva" type="button"></button></section>
 </div>
 </main>
 <footer id="avvertenza"><div class="in">
@@ -305,41 +291,22 @@ Associare: terapie fisiche.`}],
 
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const impronta=q=>{let h=5381;for(const c of JSON.stringify([q.fasi,q.extra]))h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
-let val={},usi=[],dist='Tutti',Q=null,sel={},mano=false,conferma=false,confAppr=false,ultimo=null;
+let dist='Tutti',Q=null,sel={},mano=false,conferma=false;
 
-/* Archivio locale: solo approvazioni e usi (quadro, data, riscritto). Mai il testo. */
-const CHIAVE='frasario-fisioterapia-v1';
-let archivio=true;
-function carica(){
- try{
-  localStorage.setItem(CHIAVE+'-prova','1');localStorage.removeItem(CHIAVE+'-prova');
-  const s=localStorage.getItem(CHIAVE);if(!s)return;
-  try{const d=JSON.parse(s);val=d.validazioni||{};usi=Array.isArray(d.usi)?d.usi:[]}
-  catch{localStorage.setItem(CHIAVE+'-illeggibile',s)} // non buttare dati rovinati
- }catch{archivio=false}
-}
-function salva(){
- try{localStorage.setItem(CHIAVE,JSON.stringify({versione:1,validazioni:val,usi}));archivio=true}catch{archivio=false}
- mostraArchivio();return archivio;
-}
-function mostraArchivio(){
- document.querySelectorAll('.archivio').forEach(p=>{p.hidden=archivio;p.textContent=archivio?'':'Il browser blocca il salvataggio: approvazioni e conteggio valgono solo finché questa pagina resta aperta. Prima di chiuderla usa Esporta dati. La copia funziona comunque.'});
-}
+
+/* La pagina non salva nulla nel browser: cancella i dati delle versioni precedenti (approvazioni e usi). */
+try{localStorage.removeItem('frasario-fisioterapia-v1')}catch{}
 
 const fase=()=>Q.fasi[sel.fase];
 const campi=()=>[...(Q.fasi.length>1?[{id:'fase',n:'Fase',o:Q.fasi}]:[]),...(Q.extra||[])];
 const genera=()=>fase().t.replace(/\{(\w+)\}/g,(_,k)=>campi().find(c=>c.id===k).o[sel[k]]?.t??DD);
-const valido=q=>val[q.id]?.impronta===impronta(q);
 const chips=(o,on,a)=>o.map((x,i)=>`<button type="button" ${a}="${i}" aria-pressed="${i===on}">${esc(x.l)}</button>`).join('');
 const risultati=()=>{const t=norm($('cerca').value).split(/\s+/).filter(Boolean);return QUADRI.filter(q=>(dist==='Tutti'||q.d===dist)&&t.every(w=>norm(q.n+' '+q.d+' '+(q.k||'')).includes(w)))};
 
 function home(){
  const ds=['Tutti',...new Set(QUADRI.map(q=>q.d))];
  $('filtri').innerHTML=chips(ds.map(l=>({l})),ds.indexOf(dist),'data-d');
- $('lista').innerHTML=risultati().map(q=>q.fasi?`<li><button type="button" data-q="${q.id}"><span>${esc(q.n)}</span><small class="tag ${valido(q)?'ok':''}">${valido(q)?'Validato':'Bozza'}</small></button></li>`:`<li><div><span>${esc(q.n)}</span><small>da scrivere</small></div></li>`).join('')||'<li><div>Nessun quadro trovato</div></li>';
- const n=usi.filter(u=>u.riscritto).length;
- $('conto').textContent=`Usi registrati: ${usi.length}. Riscritti da capo: ${n}. Si contano solo quadro e data, mai il testo.`;
+ $('lista').innerHTML=risultati().map(q=>q.fasi?`<li><button type="button" data-q="${q.id}"><span>${esc(q.n)}</span></button></li>`:`<li><div><span>${esc(q.n)}</span><small>da scrivere</small></div></li>`).join('')||'<li><div>Nessun quadro trovato</div></li>';
 }
 function altezza(){const t=$('testo');t.style.height='auto';t.style.height=t.scrollHeight+4+'px'}
 function controlli(){
@@ -352,23 +319,17 @@ function testo(){mano=false;conferma=false;$('testo').value=genera();altezza();c
 function disegna(){
  $('campi').innerHTML=campi().map(c=>`<fieldset><legend>${esc(c.n)}</legend><div class="chips">${chips(c.o,sel[c.id],`data-c="${c.id}" data-i`)}</div></fieldset>`).join('');
 }
-function stato(){
- const ok=valido(Q);
- $('sotto').innerHTML=`<span class="tag ${ok?'ok':''}">${ok?'Validato':'Bozza, da validare'}</span>`;
- $('stato').textContent=ok?`Validato il ${new Date(val[Q.id].quando).toLocaleDateString('it-IT')}. Se il modello cambia, torna in bozza.`:`Bozza. L'approvazione vale per ${Q.fasi.length===1?'il testo':'tutte le '+Q.fasi.length+' fasi'}.`;
- $('approva').textContent=ok?'Riporta in bozza':confAppr?'Confermo: ho letto '+(Q.fasi.length>1?'tutte le fasi':'il testo'):'Approvo questo quadro';
-}
 function apri(id){
  Q=QUADRI.find(q=>q.fasi&&q.id===id)||null;
- $('home').hidden=!!Q;$('cerca').hidden=!!Q;$('scheda').hidden=!Q;$('indietro').hidden=!Q;$('sotto').hidden=!Q;$('esito').hidden=true;confAppr=false;
+ $('home').hidden=!!Q;$('cerca').hidden=!!Q;$('scheda').hidden=!Q;$('indietro').hidden=!Q;$('esito').hidden=true;
  $('titolo').textContent=Q?Q.n:'Frasario fisioterapia';
  document.title=Q?Q.n+' · Frasario':'Frasario fisioterapia';
- document.body.classList.toggle('in-scheda',!!Q);mostraArchivio();
+ document.body.classList.toggle('in-scheda',!!Q);
  if(!Q){home();$('cerca').focus();$('cerca').select();return}
  sel={fase:0};for(const c of Q.extra||[])sel[c.id]=c.def??null;
  for(const k of['segnali','medico','diverge'])$(k).innerHTML=Q[k].map(x=>`<li>${esc(x)}</li>`).join('');
  $('fonti').innerHTML=Q.fonti.map(f=>`<li><a href="${esc(f[1])}" target="_blank" rel="noopener noreferrer">${esc(f[0])}</a>${f[2]?' ('+esc(f[2])+')':''}</li>`).join('')+`<li>Tutte consultate il ${esc(Q.letto)}</li>`;
- disegna();stato();testo();scrollTo(0,0);
+ disegna();testo();scrollTo(0,0);
  ($('campi').querySelector('button')||$('copia')).focus({preventScroll:true});
 }
 async function scrivi(t){
@@ -406,42 +367,11 @@ $('copia').addEventListener('click',async()=>{
  const t=$('testo').value;
  if(t.includes(DD)&&!conferma){conferma=true;controlli();$('avviso').scrollIntoView({block:'center'});return}
  const ok=await scrivi(t);conferma=false;controlli();
- $('esito').hidden=false;$('esitot').textContent=ok?'Copiato':'Copia non riuscita: seleziona il testo a mano.';$('riscritto').hidden=!ok;$('riscritto').disabled=false;
- if(!ok)return;
- if(ultimo&&ultimo.quadro===Q.id&&Date.now()-ultimo.ms<6e5)return; // due copie ravvicinate = un uso
- const u={id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),quadro:Q.id,quando:new Date().toISOString(),riscritto:false};
- usi.push(u);ultimo={quadro:Q.id,ms:Date.now(),u};salva();
-});
-$('riscritto').addEventListener('click',()=>{if(!ultimo)return;ultimo.u.riscritto=true;$('riscritto').disabled=true;salva();$('esitot').textContent=archivio?'Segnato come riscritto':'Segnato solo per questa sessione'});
-$('approva').addEventListener('click',()=>{
- const ok=valido(Q);if(!ok&&!confAppr){confAppr=true;stato();return}
- val[Q.id]={impronta:ok?'':impronta(Q),quando:new Date().toISOString()};confAppr=false;salva();stato();
+ $('esito').hidden=false;$('esitot').textContent=ok?'Copiato':'Copia non riuscita: seleziona il testo a mano.';
 });
 
-/* Esporta e importa: un file JSON con approvazioni e usi */
-$('esporta').addEventListener('click',()=>{
- const b=new Blob([JSON.stringify({app:'frasario-fisioterapia',versione:1,esportato:new Date().toISOString(),validazioni:val,usi},null,1)],{type:'application/json'});
- const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='frasario-dati-'+new Date().toISOString().slice(0,10)+'.json';
- document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
- $('esitodati').textContent=`Esportati ${usi.length} usi e ${Object.keys(val).length} stati di approvazione.`;
-});
-$('importa').addEventListener('click',()=>$('file').click());
-$('file').addEventListener('change',async()=>{
- const f=$('file').files[0];$('file').value='';if(!f)return;
- try{
-  const d=JSON.parse(await f.text());
-  if(d?.app!=='frasario-fisioterapia'||typeof d.validazioni!=='object'||!Array.isArray(d.usi))throw 0;
-  const s=x=>typeof x==='string';let nu=0,nv=0;
-  const ids=new Set(usi.map(u=>u.id));
-  for(const u of d.usi)if(u&&s(u.id)&&s(u.quadro)&&s(u.quando)&&!ids.has(u.id)){usi.push({id:u.id,quadro:u.quadro,quando:u.quando,riscritto:u.riscritto===true});ids.add(u.id);nu++}
-  for(const[k,v]of Object.entries(d.validazioni||{}))if(v&&s(v.impronta)&&s(v.quando)&&!(val[k]&&val[k].quando>=v.quando)){val[k]={impronta:v.impronta,quando:v.quando};nv++}
-  salva();home();
-  $('esitodati').textContent=`Importati ${nu} usi nuovi e ${nv} stati di approvazione.${archivio?'':' Non salvati: il browser blocca il salvataggio.'}`;
- }catch{$('esitodati').textContent='File non riconosciuto: nessun dato importato.'}
-});
 addEventListener('resize',()=>Q&&altezza());
 
-carica();
 apri(location.hash.slice(1));
 }
 </script>
