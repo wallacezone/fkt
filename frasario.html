@@ -47,7 +47,7 @@ header p{margin-top:6px}
 #dati{display:flex;flex-wrap:wrap;gap:8px}
 #esitodati{font-size:16px}
 
-#scheda{padding-bottom:190px}
+#scheda{padding-bottom:24px}
 fieldset{border:0;margin:16px 0 0;padding:0}legend{padding:0 0 6px;font-weight:700}
 #testo{display:block;width:100%;margin-top:18px;padding:14px;border:2px solid var(--on);border-radius:12px;background:var(--panel);resize:none;overflow:hidden;line-height:1.5}
 #avviso{background:var(--warn);color:var(--warnink);border-radius:10px;padding:12px 14px;margin-top:10px;font-weight:700}
@@ -62,6 +62,9 @@ fieldset{border:0;margin:16px 0 0;padding:0}legend{padding:0 0 6px;font-weight:7
 
 header .tag.ok{background:#d7f0ee;color:#0a3f43}
 
+#avvertenza{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding-block:18px 28px}
+#avvertenza strong{color:var(--ink)}
+.in-scheda #avvertenza{padding-bottom:150px}
 /* PC: campi a sinistra, testo e Copia a destra, informazioni sotto */
 @media (min-width:960px){
  .in,main{max-width:1240px;padding-inline:28px}
@@ -70,6 +73,7 @@ header .tag.ok{background:#d7f0ee;color:#0a3f43}
  .in-scheda header button{margin:0}.in-scheda header p{margin:0}.in-scheda h1{font-size:28px}
  #lavoro{max-width:980px}
  #scheda{padding-bottom:48px}
+ .in-scheda #avvertenza{padding-bottom:28px}
  #barra{position:static;border-top:0;padding:12px 0 0;background:none}
  #barra .in{padding-inline:0}
  #info{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:0 40px;margin-top:28px;border-top:1px solid var(--line)}
@@ -112,7 +116,6 @@ header .tag.ok{background:#d7f0ee;color:#0a3f43}
 </div>
 </div>
 <div id="info">
-<section><h2>Precauzioni</h2><ul id="prec"></ul></section>
 <section><h2>Torna dal medico se</h2><ul id="segnali"></ul></section>
 <section><h2>Prima di prescrivere</h2><ul id="medico"></ul></section>
 <section><h2>Dove le fonti divergono</h2><ul id="diverge"></ul></section>
@@ -120,6 +123,9 @@ header .tag.ok{background:#d7f0ee;color:#0a3f43}
 <section><h2>Stato del testo</h2><p id="stato"></p><p class="blocco archivio" hidden></p><button id="approva" type="button"></button></section>
 </div>
 </main>
+<footer id="avvertenza"><div class="in">
+<p><strong>Solo a scopo didattico.</strong> I testi sono generati con l'intelligenza artificiale sulla base delle fonti indicate in ogni quadro. Non sono validati per l'uso clinico e non sostituiscono il giudizio del medico e del fisioterapista.</p>
+</div></footer>
 <script>
 {
 const DD='[da definire]';
@@ -132,9 +138,7 @@ const QUADRI=[
   centratori/stabilizzatori dinamici (cuffia) e dei muscoli scapolari;
 – programma di esercizi a domicilio, da proseguire in autonomia;
 – terapia manuale di spalla e rachide a supporto dell'esercizio.
-Associare: terapie fisiche.
-Precauzioni: non usare ultrasuoni terapeutici.`}],
- prec:['Ultrasuoni terapeutici sconsigliati, con o senza calcificazioni (JOSPT 2025, racc. 32-33).','Onde d\'urto: sconsigliate nella forma non calcifica, possibili nella calcifica (racc. 29-30).'],
+Associare: terapie fisiche.`}],
  segnali:['Deformità sospetta','Febbre o brividi','Sintomi che fanno pensare a cause cardiovascolari o viscerali','Storia o sospetto di tumore','Dolore o disabilità gravi e persistenti dopo 12 settimane di cure adeguate'],
  medico:['Imaging solo se non migliora entro 12 settimane di cure conservative (racc. 10).','Infiltrazione di corticosteroide: possibile, ma non come primo trattamento (racc. 19).','Forma calcifica che resiste al primo trattamento: lavaggio ecoguidato (racc. 21, grado B).'],
  diverge:['Esercizio supervisionato e a domicilio: nelle revisioni citate dalla linea guida l\'effetto sul dolore è simile.'],
@@ -147,9 +151,7 @@ Precauzioni: non usare ultrasuoni terapeutici.`}],
 – esercizio attivo progressivo: controllo motorio e rinforzo a carichi crescenti dei
   centratori/stabilizzatori dinamici residui, del deltoide e dei muscoli scapolari;
 – programma di esercizi a domicilio, da proseguire in autonomia.
-Associare: terapie fisiche.
-Precauzioni: progressione dei carichi secondo tolleranza.`}],
- prec:['La linea guida letta copre le lesioni parziali; per quelle a tutto spessore non ho aperto una fonte (da validare).','"Progressione secondo tolleranza": senza fonte, da validare.'],
+Associare: terapie fisiche.`}],
  segnali:['Deformità sospetta','Febbre o brividi','Perdita di forza che peggiora (da validare)','Storia o sospetto di tumore','Dolore o disabilità gravi e persistenti dopo 12 settimane di cure adeguate'],
  medico:['Lesione a tutto spessore: la linea guida 2025 la esclude, quindi l\'indicazione chirurgica la valuti tu.','Infiltrazione di corticosteroide: possibile, ma non come primo trattamento (JOSPT 2025, racc. 19).'],
  diverge:['Deltoide e articolarità passiva: sono nel testo, ma non li ho trovati nella linea guida letta (da validare).'],
@@ -161,22 +163,18 @@ Precauzioni: progressione dei carichi secondo tolleranza.`}],
 – educazione sul decorso naturale, posizioni di comfort e attività senza dolore;
 – mobilizzazioni articolari gleno-omerali a bassa intensità, nel range non doloroso;
 – esercizi passivi e attivo-assistiti senza dolore; mobilità dei distretti vicini.
-Associare: terapie fisiche.
-Precauzioni: intensità degli esercizi adeguata all'irritabilità; niente stretching doloroso.`},
+Associare: terapie fisiche.`},
  {l:'Irritabilità moderata',t:`Si richiede rieducazione funzionale della spalla con:
 – educazione sul decorso naturale e sull'adattamento delle attività;
 – mobilizzazioni articolari gleno-omerali progressive;
 – stretching lieve e graduale, esercizi di rinforzo e attività funzionali di base;
 – programma di esercizi a domicilio.
-Associare: terapie fisiche.
-Precauzioni: intensità dello stretching adeguata all'irritabilità.`},
+Associare: terapie fisiche.`},
  {l:'Irritabilità bassa',t:`Si richiede rieducazione funzionale della spalla con:
 – stretching progressivo a fine corsa e mobilizzazioni articolari gleno-omerali;
 – esercizi di rinforzo contro resistenza e attività a richiesta funzionale crescente;
 – programma di esercizi a domicilio, da proseguire in autonomia.
-Associare: terapie fisiche.
-Precauzioni: intensità dello stretching adeguata all'irritabilità.`}],
- prec:['L\'intensità dello stretching segue l\'irritabilità (JOSPT 2013, prove moderate).','Irritabilità alta: dolore ≥7/10, dolore notturno costante, dolore prima di fine corsa. Bassa: dolore ≤3/10, nessun dolore notturno.'],
+Associare: terapie fisiche.`}],
  segnali:['Quadro non coerente con una capsulite','Sintomi che non migliorano con il trattamento','Deformità sospetta, febbre o brividi, storia o sospetto di tumore'],
  medico:['L\'infiltrazione intra-articolare di corticosteroide associata agli esercizi dà più sollievo a 4-6 settimane rispetto ai soli esercizi (prove forti).','Rischio maggiore in diabete e malattie della tiroide.'],
  diverge:['Terapie fisiche: la linea guida del 2013 le ammette, con prove deboli e solo associate agli esercizi. Fonti più recenti non le ho aperte.'],
@@ -189,34 +187,29 @@ Precauzioni: intensità dello stretching adeguata all'irritabilità.`}],
 – esercizio terapeutico, compresa l'attivazione specifica dei muscoli del tronco;
 – mobilizzazioni articolari e tecniche sui tessuti molli, insieme all'esercizio;
 – ripresa graduale delle attività quotidiane e del lavoro.
-Associare: terapie fisiche.
-Precauzioni: no trazione; no ultrasuoni, TENS e correnti interferenziali; no busti.`},
+Associare: terapie fisiche.`},
  {l:'Cronica',t:`Si richiede ciclo di fisioterapia per lombalgia cronica con:
 – educazione sul dolore (neuroscienze del dolore), sempre insieme a trattamenti attivi;
 – esercizio terapeutico: forza e resistenza del tronco, esercizio aerobico o in acqua;
 – esercizi di controllo del movimento, se è presente un deficit di controllo;
 – mobilizzazioni articolari e tessuti molli, insieme all'esercizio;
 – programma di esercizi a domicilio e ripresa delle attività e del lavoro.
-Associare: terapie fisiche.
-Precauzioni: no trazione; no ultrasuoni, TENS e correnti interferenziali; no busti.`},
+Associare: terapie fisiche.`},
  {l:'Acuta con radicolopatia',t:`Si richiede ciclo di fisioterapia per lombalgia con dolore radicolare all'arto inferiore:
 – educazione attiva: restare attivi, gestione del dolore;
 – esercizio terapeutico: forza e resistenza del tronco, attivazione specifica;
 – terapia manuale solo insieme all'esercizio;
 – ripresa graduale delle attività quotidiane e del lavoro.
-Associare: terapie fisiche.
-Precauzioni: no trazione; no ultrasuoni, TENS e correnti interferenziali; no busti.`},
+Associare: terapie fisiche.`},
  {l:'Cronica con radicolopatia',t:`Si richiede ciclo di fisioterapia per lombalgia con dolore radicolare all'arto inferiore:
 – esercizio terapeutico: attivazione specifica del tronco e controllo del movimento;
 – mobilizzazioni articolari e mobilizzazione neurale, insieme all'esercizio;
 – educazione sul dolore e programma di esercizi a domicilio;
 – ripresa delle attività e del lavoro.
-Associare: terapie fisiche.
-Precauzioni: no trazione; no ultrasuoni, TENS e correnti interferenziali; no busti.`}],
- prec:['NICE NG59 sconsiglia trazione, ultrasuoni, TENS, PENS, correnti interferenziali, busti e plantari (1.2.3-1.2.12). La terapia manuale va solo insieme all\'esercizio (1.2.7).','Linea guida JOSPT 2021: no trazione meccanica nella lombalgia cronica con dolore all\'arto.'],
+Associare: terapie fisiche.`}],
  segnali:['Sintomi nuovi o cambiati','Sospetto di tumore, infezione, trauma o malattia infiammatoria','Radicolopatia che non migliora con le cure conservative: valutazione chirurgica','Disturbi sfinterici, anestesia a sella, deficit motorio che peggiora (da validare)'],
  medico:['Stratificazione del rischio (per esempio STarT Back) per scegliere la proposta più leggera o più intensiva (NICE 1.1.2-1.1.3).','Imaging non di routine (NICE 1.1.4).'],
- diverge:['Terapia manuale: NICE la ammette solo insieme all\'esercizio; la linea guida JOSPT 2021 raccomanda le mobilizzazioni (grado A) senza questo vincolo.','"Terapie fisiche" generiche: NICE sconsiglia ultrasuoni, TENS e interferenziali, per questo il testo li esclude.'],
+ diverge:['Terapia manuale: NICE la ammette solo insieme all\'esercizio; la linea guida JOSPT 2021 raccomanda le mobilizzazioni (grado A) senza questo vincolo.','Terapie fisiche: NICE sconsiglia ultrasuoni, TENS, PENS, correnti interferenziali e trazione (1.2.6-1.2.12).'],
  fonti:[['NICE NG59, Low back pain and sciatica, 30 novembre 2016, aggiornata il 29 luglio 2026','https://www.nice.org.uk/guidance/ng59/chapter/Recommendations','lette le raccomandazioni 1.1-1.3'],['George e coll., Low Back Pain Revision 2021, linea guida JOSPT, novembre 2021','https://www.orthopt.org/uploads/content_files/files/jospt.2021.0304.pdf','letto il riepilogo delle raccomandazioni']]},
 
 {id:'meniscopatia',n:'Meniscopatia',d:'Ginocchio',k:'menisco lesione meniscale meniscectomia artroscopia',
@@ -226,16 +219,13 @@ Precauzioni: no trazione; no ultrasuoni, TENS e correnti interferenziali; no bus
 – rinforzo progressivo dei muscoli di ginocchio e anca;
 – allenamento neuromuscolare;
 – programma di esercizi a domicilio, con istruzioni per eseguirli in autonomia.
-Associare: terapie fisiche.
-Precauzioni: progressione secondo dolore e versamento.`},
+Associare: terapie fisiche.`},
  {l:'Dopo meniscectomia',t:`Si richiede rieducazione funzionale del ginocchio dopo meniscectomia artroscopica con:
 – recupero precoce e progressivo dell'articolarità attiva e passiva;
 – rinforzo progressivo dei muscoli di ginocchio e anca, allenamento neuromuscolare;
 – elettrostimolazione o biofeedback per il quadricipite;
 – programma supervisionato in palestra e a domicilio, con istruzioni per l'autonomia.
-Associare: terapie fisiche.
-Precauzioni: progressione secondo dolore e versamento.`}],
- prec:['"Progressione secondo dolore e versamento": senza fonte, da validare.'],
+Associare: terapie fisiche.`}],
  segnali:['Blocco articolare vero (da validare)','Versamento che non si riduce o che si ripete (da validare)','Febbre o ferita arrossata dopo l\'intervento (da validare)'],
  medico:['La linea guida è pensata soprattutto per il dopo intervento; per le lesioni gestite senza intervento vale la raccomandazione sugli esercizi (grado B).'],
  diverge:['Elettrostimolazione: raccomandata dopo un intervento sul menisco (JOSPT 2018, grado B); NICE NG226 non la vuole nell\'artrosi.'],
@@ -248,12 +238,10 @@ Precauzioni: progressione secondo dolore e versamento.`}],
 – educazione: il dolore può aumentare all'inizio, la costanza nel tempo dà i benefici;
 – terapia manuale solo insieme all'esercizio;
 – indicazioni su ausili per il cammino, se utili, e programma a domicilio.
-Associare: terapie fisiche.
-Precauzioni: no TENS, ultrasuoni, interferenziali, laser, onde corte, elettrostimolazione.`}],
- prec:['NICE NG226 1.3.9: niente TENS, ultrasuoni, correnti interferenziali, laser, onde corte pulsate ed elettrostimolazione, perché il beneficio non è dimostrato.','Tutori, plantari e taping non di routine (1.3.11).'],
+Associare: terapie fisiche.`}],
  segnali:['La terapia concordata non funziona entro il tempo stabilito','Sintomi che pesano molto sulla qualità di vita nonostante le cure: valutare la protesi','Segni atipici che fanno pensare a un\'altra diagnosi'],
  medico:['Calo di peso se c\'è sovrappeso: anche il 5% aiuta, il 10% di più (1.3.5).','Infiltrazione di corticosteroide per sostenere l\'esercizio: sollievo di 2-10 settimane (1.4.10). Acido ialuronico no (1.4.9).'],
- diverge:['"Terapie fisiche" generiche: NICE sconsiglia le elettroterapie, per questo il testo le esclude.'],
+ diverge:['Terapie fisiche: NICE sconsiglia TENS, ultrasuoni, interferenziali, laser, onde corte pulsate ed elettrostimolazione (1.3.9).'],
  fonti:[['NICE NG226, Osteoarthritis in over 16s, 19 ottobre 2022','https://www.nice.org.uk/guidance/ng226/chapter/Recommendations','lette le raccomandazioni 1.1-1.6']]},
 
 {id:'coxartrosi',n:'Coxartrosi',d:'Anca',k:'artrosi anca osteoartrosi',
@@ -263,12 +251,10 @@ Precauzioni: no TENS, ultrasuoni, interferenziali, laser, onde corte, elettrosti
 – rieducazione funzionale, del passo e dell'equilibrio, con uso corretto degli ausili;
 – educazione su attività, esercizio, calo di peso e scarico dell'articolazione;
 – programma di esercizi a domicilio.
-Associare: terapie fisiche.
-Precauzioni: no TENS, interferenziali, laser, onde corte; ultrasuoni solo se condivisi.`}],
- prec:['Terapia manuale da adattare a morfologia e irritabilità dell\'anca (JOSPT 2025, grado F).','NICE NG226: niente elettroterapie nell\'artrosi, compresi ultrasuoni, TENS e laser (1.3.9).'],
+Associare: terapie fisiche.`}],
  segnali:['La terapia concordata non funziona entro il tempo stabilito','Sintomi che pesano molto sulla qualità di vita nonostante le cure: valutare la protesi','Segni atipici che fanno pensare a un\'altra diagnosi'],
  medico:['Tutore non come primo trattamento (JOSPT 2025, grado F).','Calo di peso se c\'è sovrappeso, insieme all\'esercizio (JOSPT 2025, grado B; NICE 1.3.5).'],
- diverge:['Ultrasuoni: NICE li esclude; la linea guida JOSPT 2025 li ammette con decisione condivisa, perché le prove sono discordanti (grado D). Nel testo gli ultrasuoni restano possibili solo se condivisi con il paziente.'],
+ diverge:['Ultrasuoni: NICE li esclude; la linea guida JOSPT 2025 li ammette con decisione condivisa, perché le prove sono discordanti (grado D).'],
  fonti:[['Koc e coll., Hip Osteoarthritis Revision 2025, linea guida JOSPT, novembre 2025','https://www.orthopt.org/uploads/content_files/files/koc_et_al_2025_hip_pain_and_mobility_deficits_hip_osteoarthritis_revision_2025.pdf','letto il riepilogo delle raccomandazioni'],['NICE NG226, Osteoarthritis in over 16s, 19 ottobre 2022','https://www.nice.org.uk/guidance/ng226/chapter/Recommendations','lette le raccomandazioni 1.1-1.6']]},
 
 {id:'protesi-ginocchio',n:'Protesi di ginocchio',d:'Ginocchio',k:'ptg artroprotesi tka',
@@ -277,9 +263,7 @@ Precauzioni: no TENS, interferenziali, laser, onde corte; ultrasuoni solo se con
 – rinforzo del quadricipite e dei muscoli dell'anca;
 – rieducazione del passo e dell'equilibrio, uso degli ausili, attività quotidiane;
 – programma di esercizi a domicilio, con obiettivi chiari.
-Associare: terapie fisiche.
-Precauzioni: secondo le indicazioni del chirurgo.`}],
- prec:['Gli esercizi elencati non li ho verificati su una linea guida specifica per la protesi di ginocchio: la linea guida APTA 2020 non si è aperta (da validare).'],
+Associare: terapie fisiche.`}],
  segnali:['Febbre, ferita arrossata o che secerne (da validare)','Polpaccio gonfio e dolente (da validare)','Articolarità che non migliora o peggiora (da validare)'],
  medico:['Riabilitazione supervisionata, di gruppo o individuale, per chi ha difficoltà nelle attività quotidiane o non raggiunge gli obiettivi da solo (NICE NG157, 1.10.5).'],
  diverge:['NICE NG157 parte dall\'autogestione con esercizi a domicilio; la fisioterapia supervisionata la riserva a chi ne ha bisogno.'],
@@ -291,9 +275,7 @@ Precauzioni: secondo le indicazioni del chirurgo.`}],
 – rinforzo dei glutei, del quadricipite e dei muscoli dell'anca;
 – rieducazione del passo e dell'equilibrio, uso degli ausili, attività quotidiane;
 – programma di esercizi a domicilio, con obiettivi chiari.
-Associare: terapie fisiche.
-Precauzioni: precauzioni di movimento solo se indicate dal chirurgo.`}],
- prec:['Precauzioni anti-lussazione: le revisioni trovate non le mostrano utili dopo via posteriore, ma non le ho aperte a testo integrale (da validare).','Gli esercizi elencati non li ho verificati su una linea guida specifica (da validare).'],
+Associare: terapie fisiche.`}],
  segnali:['Febbre, ferita arrossata o che secerne (da validare)','Polpaccio gonfio e dolente (da validare)','Dolore improvviso, accorciamento o rotazione dell\'arto (da validare)'],
  medico:['Riabilitazione supervisionata, di gruppo o individuale, per chi ha difficoltà nelle attività quotidiane o non raggiunge gli obiettivi da solo (NICE NG157, 1.10.5).'],
  diverge:['NICE NG157 non parla di precauzioni anti-lussazione.'],
@@ -307,16 +289,13 @@ Precauzioni: precauzioni di movimento solo se indicate dal chirurgo.`}],
   in palestra e a domicilio;
 – terapia manuale entro il range non doloroso: drenaggio, tessuti molli, mobilizzazioni;
 – ghiaccio intermittente insieme all'esercizio; ritorno graduale a lavoro e sport.
-Associare: terapie fisiche.
-Precauzioni: mobilizzazioni senza dolore; no ultrasuoni.`},
+Associare: terapie fisiche.`},
  {l:'Instabilità cronica',t:`Si richiede rieducazione funzionale della caviglia per instabilità cronica con:
 – esercizio propriocettivo e neuromuscolare per la stabilità dinamica;
 – mobilizzazioni articolari e mobilizzazioni con movimento, per la flessione dorsale;
 – allenamento dell'equilibrio, combinato con la terapia manuale;
 – programma di esercizi a domicilio e ritorno graduale all'attività.
-Associare: terapie fisiche.
-Precauzioni: tutore o taping non come unico trattamento.`}],
- prec:['Ultrasuoni sconsigliati nella distorsione acuta (JOSPT 2021, grado A).','Instabilità cronica: tutore o taping da soli non migliorano equilibrio e stabilità (grado B).'],
+Associare: terapie fisiche.`}],
  segnali:['Regole di Ottawa positive: radiografia per escludere una frattura','Sintomi o funzione che non recuperano: cercare lesioni associate (sindesmosi, lesioni osteocondrali, tendini) e inviare'],
  medico:['Nei casi più gravi immobilizzazione, da tutore semirigido a gambaletto, fino a 10 giorni (grado A).','Dopo un primo episodio, tutore preventivo ed esercizi propriocettivi riducono le recidive (grado A).'],
  diverge:['Elettroterapia: prove a favore e contro (grado D); onde corte pulsate e laser a bassa intensità possibili (grado C).'],
@@ -387,7 +366,7 @@ function apri(id){
  document.body.classList.toggle('in-scheda',!!Q);mostraArchivio();
  if(!Q){home();$('cerca').focus();$('cerca').select();return}
  sel={fase:0};for(const c of Q.extra||[])sel[c.id]=c.def??null;
- for(const k of['prec','segnali','medico','diverge'])$(k).innerHTML=Q[k].map(x=>`<li>${esc(x)}</li>`).join('');
+ for(const k of['segnali','medico','diverge'])$(k).innerHTML=Q[k].map(x=>`<li>${esc(x)}</li>`).join('');
  $('fonti').innerHTML=Q.fonti.map(f=>`<li><a href="${esc(f[1])}" target="_blank" rel="noopener noreferrer">${esc(f[0])}</a>${f[2]?' ('+esc(f[2])+')':''}</li>`).join('')+`<li>Tutte consultate il ${esc(Q.letto)}</li>`;
  disegna();stato();testo();scrollTo(0,0);
  ($('campi').querySelector('button')||$('copia')).focus({preventScroll:true});
