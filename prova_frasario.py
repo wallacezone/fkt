@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 FILE = Path(__file__).with_name('frasario.html').resolve().as_uri()
 DD = '[da definire]'
-MAX = {'0': 3, '1': 10}          # righe da 95 caratteri: breve, completa
+MAX = 10                         # righe da 95 caratteri
 esiti = []                        # (ok, descrizione)
 
 def verifica(ok, cosa):
@@ -54,14 +54,14 @@ with sync_playwright() as p:
     pg, errs = pagina(c)
     pg.screenshot(path='home.png')
     verifica(pg.evaluate("document.activeElement.id") == 'cerca', 'ricerca attiva all\'apertura')
-    pg.fill('#cerca', 'calcif'); verifica(pg.locator('#lista li').count() == 1, 'ricerca "calcif" trova 1 quadro'); pg.fill('#cerca', '')
+    pg.fill('#cerca', 'sciatica'); verifica(pg.locator('#lista li').count() == 1, 'ricerca "sciatica" trova la lombalgia'); pg.fill('#cerca', '')
     filtri = pg.locator('#filtri button').all_inner_texts()
     for f in filtri: pg.click(f'#filtri button:text-is("{f}")')
     pg.click('#filtri button >> nth=0')
     pronti = pg.eval_on_selector_all('[data-q]', 'bs=>bs.map(b=>b.dataset.q)')
     print('quadri pronti:', len(pronti), pronti)
 
-    n = 0; mx = {'0': 0, '1': 0}
+    n = 0; mx = 0
     for q in pronti:
         pg.goto(FILE + '#' + q); pg.wait_for_timeout(100)
         verifica(pg.is_visible('#scheda'), f'{q}: scheda aperta')
@@ -69,13 +69,12 @@ with sync_playwright() as p:
         if 'lato' in gs:  # senza lato: avviso e primo tocco non copia
             pg.evaluate("navigator.clipboard.writeText('X')"); pg.click('#copia')
             verifica(appunti(pg) == 'X' and pg.is_visible('#avviso') and 'incompleto' in pg.inner_text('#copia'), f'{q}: senza lato il primo tocco non copia')
-            if q == 'spalla-calcifica': pg.screenshot(path='avviso.png')
-        for f in range(opzioni(pg, 'fase')):
-            tocca(pg, 'fase', f)
+            if q == 'capsulite': pg.screenshot(path='avviso.png')
+        for f in range(max(1, opzioni(pg, 'fase'))):
+            if opzioni(pg, 'fase'): tocca(pg, 'fase', f)
             altri = [k for k in gruppi(pg) if k != 'fase']
-            for combo in itertools.product(*[range(opzioni(pg, k)) for k in altri], '01'):
+            for combo in itertools.product(*[range(opzioni(pg, k)) for k in altri]):
                 for k, i in zip(altri, combo): tocca(pg, k, i)
-                v = combo[-1]; pg.click(f'[data-v="{v}"]')
                 t = pg.input_value('#testo')
                 if DD in t:
                     verifica(pg.is_visible('#avviso') and 'att' in pg.get_attribute('#copia', 'class'), f'{q} {combo}: avviso visibile')
@@ -86,8 +85,8 @@ with sync_playwright() as p:
                 verifica(copia_e_attendi(pg) == 'Copiato', f'{q} {combo}: copiato')
                 verifica(appunti(pg) == t, f'{q} {combo}: appunti identici al testo mostrato')
                 verifica(not any(x in t for x in ('{', '}', 'undefined', 'null')), f'{q} {combo}: nessun segnaposto rimasto')
-                r = righe(t); mx[v] = max(mx[v], r)
-                verifica(r <= MAX[v], f'{q} fase {f} {combo}: {r} righe (max {MAX[v]})')
+                r = righe(t); mx = max(mx, r)
+                verifica(r <= MAX, f'{q} fase {f} {combo}: {r} righe (max {MAX})')
                 n += 1
         st = pg.evaluate("localStorage.getItem('frasario-fisioterapia-v1')")
         verifica('Diagnosi' not in st and 'Sedute' not in st, f'{q}: il testo copiato non è salvato')
@@ -97,7 +96,7 @@ with sync_playwright() as p:
     verifica(all(set(u) == {'id', 'quadro', 'quando', 'riscritto'} for u in usi), 'un uso contiene solo id, quadro, data, riscritto')
 
     # 2. Testo modificato a mano, riscritto, approvazione
-    pg.goto(FILE + '#spalla-calcifica'); pg.wait_for_timeout(100)
+    pg.goto(FILE + '#capsulite'); pg.wait_for_timeout(100)
     pg.fill('#testo', 'prova a mano'); copia_e_attendi(pg)
     verifica(appunti(pg) == 'prova a mano' and 'a mano' in pg.inner_text('#nota'), 'testo modificato a mano copiato così com\'è')
     pg.click('#riscritto')
@@ -107,7 +106,7 @@ with sync_playwright() as p:
     pg.click('#approva'); verifica(pg.inner_text('#sotto') == 'Validato', 'secondo tocco valida')
     pg.reload(); pg.wait_for_timeout(200)
     verifica(pg.inner_text('#sotto') == 'Validato', 'validazione conservata dopo ricarica')
-    pg.evaluate("""s=JSON.parse(localStorage.getItem('frasario-fisioterapia-v1'));s.validazioni['spalla-calcifica'].impronta='vecchia';localStorage.setItem('frasario-fisioterapia-v1',JSON.stringify(s))""")
+    pg.evaluate("""s=JSON.parse(localStorage.getItem('frasario-fisioterapia-v1'));s.validazioni['capsulite'].impronta='vecchia';localStorage.setItem('frasario-fisioterapia-v1',JSON.stringify(s))""")
     pg.reload(); pg.wait_for_timeout(200)
     verifica('Bozza' in pg.inner_text('#sotto'), 'testo cambiato -> torna in bozza')
     pg.evaluate('scrollTo(0,1e6)'); pg.click('#approva'); pg.click('#approva')
@@ -116,22 +115,28 @@ with sync_playwright() as p:
 
     # 3. Tastiera
     pg.goto(FILE); pg.wait_for_timeout(200)
-    pg.keyboard.type('calcif'); pg.keyboard.press('Enter'); pg.wait_for_timeout(100)
+    pg.keyboard.type('capsul'); pg.keyboard.press('Enter'); pg.wait_for_timeout(100)
     verifica(pg.is_visible('#scheda'), 'tastiera: scrivere + Invio apre il quadro')
     verifica(pg.evaluate("document.activeElement.dataset.c") == 'fase', 'tastiera: fuoco sul primo campo')
     pg.keyboard.press('ArrowRight'); pg.keyboard.press('Enter')
     verifica(pg.locator('[data-c=fase][data-i="1"][aria-pressed=true]').count() == 1, 'tastiera: frecce + Invio scelgono la fase')
     pg.keyboard.press('Control+Enter'); pg.wait_for_function("document.getElementById('esitot').textContent=='Copiato'")
     verifica(appunti(pg) == pg.input_value('#testo'), 'tastiera: Ctrl+Invio copia')
+    pg.goto(FILE); pg.wait_for_timeout(200); pg.keyboard.type('distorsione'); pg.keyboard.press('Enter'); pg.wait_for_timeout(100)
+    pg.goto(FILE); pg.wait_for_timeout(200); pg.keyboard.type('gonartrosi'); pg.keyboard.press('Enter'); pg.wait_for_timeout(100)
+    verifica(pg.evaluate("document.activeElement.id") == 'copia', 'tastiera: quadro senza campi, fuoco su Copia')
+    pg.keyboard.press('Enter'); pg.wait_for_function("document.getElementById('esitot').textContent=='Copiato'")
+    verifica(appunti(pg) == pg.input_value('#testo'), 'tastiera: cerca, Invio, Invio copia')
     pg.focus('#testo'); pg.keyboard.press('Escape'); verifica(pg.is_visible('#scheda'), 'Esc nel testo non chiude la scheda')
     pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
     verifica(pg.is_visible('#home') and pg.evaluate("document.activeElement.id") == 'cerca', 'Esc torna all\'elenco con la ricerca attiva')
-    pg.keyboard.press('ArrowDown'); verifica(pg.evaluate("document.activeElement.dataset.q") == pronti[0], 'freccia giù entra nell\'elenco')
+    pg.keyboard.press('ArrowDown'); verifica(pg.evaluate("document.activeElement.dataset.q") == pg.eval_on_selector('[data-q]', 'b=>b.dataset.q'), 'freccia giù entra nell\'elenco')
 
     # 4. Esporta e importa
+    salvati = len(json.loads(pg.evaluate("localStorage.getItem('frasario-fisioterapia-v1')"))['usi'])
     with pg.expect_download() as d: pg.click('#esporta')
     dati = Path(d.value.path()).read_text(); exp = json.loads(dati)
-    verifica(d.value.suggested_filename.startswith('frasario-dati-') and len(exp['usi']) == len(usi) + 1, 'esporta: file con tutti gli usi')
+    verifica(d.value.suggested_filename.startswith('frasario-dati-') and len(exp['usi']) == salvati, 'esporta: file con tutti gli usi')
     verifica('Diagnosi' not in dati, 'esporta: nessun testo nel file')
     Path('esportato_prova.json').write_text(dati)
     pg.evaluate('localStorage.clear()'); pg.reload(); pg.wait_for_timeout(200)
@@ -146,7 +151,7 @@ with sync_playwright() as p:
     pg.screenshot(path='home_dati.png')
     print('overflow a 390 px:', pg.evaluate('document.documentElement.scrollWidth'))
     verifica(pg.evaluate('document.documentElement.scrollWidth') <= 390, 'nessuno scorrimento orizzontale sul telefono')
-    pg.goto(FILE + '#spalla-calcifica'); pg.wait_for_timeout(200)
+    pg.goto(FILE + '#capsulite'); pg.wait_for_timeout(200)
     pg.evaluate('scrollTo(0,0)'); pg.screenshot(path='scheda_telefono.png', full_page=True)
     verifica(not errs, f'nessun errore JavaScript {errs}')
     verifica(not esterne, f'nessuna richiesta in rete {esterne}')
@@ -157,7 +162,7 @@ with sync_playwright() as p:
     c.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new DOMException('bloccato','SecurityError')}})")
     pg, errs = pagina(c)
     verifica(pg.is_visible('#home .archivio') and 'blocca il salvataggio' in pg.inner_text('#home .archivio'), 'bloccato: la pagina lo dice')
-    pg.goto(FILE + '#spalla-calcifica'); pg.wait_for_timeout(100)
+    pg.goto(FILE + '#capsulite'); pg.wait_for_timeout(100)
     verifica(copia_e_attendi(pg) == 'Copiato' and appunti(pg) == pg.input_value('#testo'), 'bloccato: la copia funziona')
     pg.click('#approva'); pg.click('#approva')
     verifica(pg.inner_text('#sotto') == 'Validato' and pg.is_visible('#scheda .archivio'), 'bloccato: approvazione solo in sessione, con avviso')
@@ -171,7 +176,7 @@ with sync_playwright() as p:
     c, esterne = contesto(b, viewport={'width': 1366, 'height': 768})
     c.add_init_script("navigator.clipboard.writeText=()=>Promise.reject(new Error('negato'))")
     pg, errs = pagina(c)
-    pg.goto(FILE + '#spalla-calcifica'); pg.wait_for_timeout(100)
+    pg.goto(FILE + '#capsulite'); pg.wait_for_timeout(100)
     verifica(copia_e_attendi(pg) == 'Copiato' and appunti(pg) == pg.input_value('#testo'), 'copia di riserva (execCommand) funziona')
     c.close()
 
@@ -181,9 +186,8 @@ with sync_playwright() as p:
     pg.screenshot(path='home_pc.png')
     for q in pronti:
         pg.goto(FILE + '#' + q); pg.wait_for_timeout(200); tocca(pg, 'lato', 0) if 'lato' in gruppi(pg) else None
-        pg.evaluate('scrollTo(0,0)'); pg.screenshot(path=f'pc_{q}_breve.png', full_page=True)
-        pg.click('[data-v="1"]'); pg.evaluate('scrollTo(0,0)'); pg.screenshot(path=f'pc_{q}_completa_schermo.png')
-        pg.screenshot(path=f'pc_{q}_completa.png', full_page=True)
+        pg.evaluate('scrollTo(0,0)'); pg.screenshot(path=f'pc_{q}_schermo.png')
+        pg.screenshot(path=f'pc_{q}_intera.png', full_page=True)
     c.close(); b.close()
 
 for f in ('esportato_prova.json', 'rotto_prova.json'): Path(f).unlink(missing_ok=True)
