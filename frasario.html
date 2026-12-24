@@ -3,29 +3,32 @@
 <head>
 <meta charset="utf-8">
 <title>Frasario fisioterapia</title>
-<meta name="claude:search" content="Frasario di testi pronti per prescrivere fisioterapia in ortopedia, pensato per il telefono. Si cerca il quadro clinico, si scelgono lato, fase, carico e sedute con un tocco e si copia la versione breve o completa. Mostra precauzioni, segnali di allarme, fonti e stato bozza o validato. Caratteri grandi, fascia verde petrolio.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a1b);--ink:light-dark(#10292b,#e9f3f2);--soft:light-dark(#4a6163,#a9c0bf);--line:light-dark(#c9d8d7,#2d4748);--top:light-dark(#0a5257,#0a3f43);--on:light-dark(#0a5257,#7fd6d2);--onink:light-dark(#fff,#0c1a1b);--warn:light-dark(#ffe08a,#5a4300);--warnink:light-dark(#3d2c00,#ffe9ad);--panel:light-dark(#eef6f5,#132829)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}html{scroll-padding-bottom:150px}
-main,.in{max-width:760px;margin:auto;padding-inline:16px}
-h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.05}h2{font-size:21px;margin:26px 0 8px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Atkinson Hyperlegible","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:clip}
+html{scroll-padding-bottom:150px}
+.in,main{max-width:1120px;margin:auto;padding-inline:16px}
+#home{max-width:800px}
+h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.1}h2{font-size:21px;margin:26px 0 8px}
 button,input,textarea{font:inherit;color:inherit}
 button{min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:none;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--on)}
 :focus-visible{outline:3px solid var(--on);outline-offset:2px}
 [hidden]{display:none!important}
 a{color:var(--on)}
+kbd{font:inherit;font-size:.9em;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px}
+.tasti{color:var(--soft);font-size:15px}
+@media (hover:none){.tasti{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
+
 header{background:var(--top);color:#fff;padding-block:20px}
 header button{color:#fff;border-color:#ffffff80;margin-bottom:12px}
+header button:hover{border-color:#fff}
+header :focus-visible{outline-color:#fff}
 header p{margin-top:6px}
+#testa{max-width:800px}
 #cerca{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:10px;padding:0 16px;background:#fff;color:#10292b;font-size:18px}
 #cerca::placeholder{color:#4a6163}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -33,55 +36,92 @@ header p{margin-top:6px}
 #filtri{padding-block:16px 6px}
 #lista{list-style:none;margin:0;padding:0}
 #lista li{border-bottom:1px solid var(--line)}
-#lista button,#lista div{width:100%;border:0;border-radius:0;text-align:start;padding:14px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:20px}
-#lista button{font-weight:700}#lista div{color:var(--soft)}
+#lista button,#lista div{width:100%;border:0;border-radius:0;text-align:start;padding:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:20px}
+#lista button{font-weight:700}#lista button:hover{background:var(--panel)}#lista div{color:var(--soft)}
 #lista small{font-size:15px;font-weight:400;flex:none}
 .tag{background:var(--warn);color:var(--warnink);border-radius:6px;padding:2px 9px;font-size:15px;font-weight:400}
 .tag.ok{background:var(--on);color:var(--onink)}
-#conto{color:var(--soft);font-size:16px;padding-block:18px 32px}
-</style>
-<header><div class="in">
-<button id="indietro" type="button" hidden>Tutti i quadri</button>
-<h1 id="titolo">Frasario fisioterapia</h1>
-<p id="sotto" hidden></p>
-<input id="cerca" type="search" placeholder="Cerca un quadro" aria-label="Cerca un quadro" autocomplete="off">
-</div></header>
-<main id="home">
-<div id="filtri" class="chips" role="group" aria-label="Distretto"></div>
-<ul id="lista"></ul>
-<p id="conto"></p>
-</main>
-<style>
+.blocco{background:var(--warn);color:var(--warnink);border-radius:10px;padding:12px 14px;margin-top:16px;font-weight:700}
+#piede{padding-block:18px 40px;display:grid;gap:12px}
+#conto{color:var(--soft);font-size:16px}
+#dati{display:flex;flex-wrap:wrap;gap:8px}
+#esitodati{font-size:16px}
+
 #scheda{padding-bottom:190px}
 fieldset{border:0;margin:16px 0 0;padding:0}legend{padding:0 0 6px;font-weight:700}
 #versioni{margin-top:22px}
 #testo{display:block;width:100%;margin-top:10px;padding:14px;border:2px solid var(--on);border-radius:12px;background:var(--panel);resize:none;overflow:hidden;line-height:1.5}
 #avviso{background:var(--warn);color:var(--warnink);border-radius:10px;padding:12px 14px;margin-top:10px;font-weight:700}
 #nota{color:var(--soft);font-size:16px;margin-top:8px}
-#scheda ul{margin:0;padding-inline-start:22px}#scheda li{margin-bottom:8px}
+#info ul{margin:0;padding-inline-start:22px}#info li{margin-bottom:8px}
 #approva{margin-top:12px;width:100%}
-#barra{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 14px}
+#barra{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 14px;z-index:2}
 #copia{width:100%;min-height:58px;background:var(--on);color:var(--onink);border:0;font-size:21px;font-weight:700}
 #copia.att{background:var(--warn);color:var(--warnink)}
 #esito{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:8px}
 .fonte{color:var(--soft);font-size:16px}
+
+header .tag.ok{background:#d7f0ee;color:#0a3f43}
+
+/* PC: campi a sinistra, testo e Copia a destra, informazioni sotto */
+@media (min-width:960px){
+ .in,main{max-width:1240px;padding-inline:28px}
+ header{padding-block:14px 16px}header button{margin-bottom:8px}
+ .in-scheda #testa{max-width:1240px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
+ .in-scheda header button{margin:0}.in-scheda header p{margin:0}.in-scheda h1{font-size:28px}
+ #lavoro{display:grid;grid-template-columns:400px minmax(0,1fr);gap:0 36px;align-items:start}
+ #versioni{margin-top:16px}
+ #scheda{padding-bottom:48px}
+ #barra{position:static;border-top:0;padding:12px 0 0;background:none}
+ #barra .in{padding-inline:0}
+ #info{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:0 40px;margin-top:28px;border-top:1px solid var(--line)}
+ html{scroll-padding-bottom:20px}
+}
 </style>
+</head>
+<body>
+<header><div class="in" id="testa">
+<button id="indietro" type="button" hidden>Tutti i quadri</button>
+<h1 id="titolo">Frasario fisioterapia</h1>
+<p id="sotto" hidden></p>
+<input id="cerca" type="search" placeholder="Cerca un quadro" aria-label="Cerca un quadro" autocomplete="off" autofocus>
+</div></header>
+
+<main id="home">
+<p class="blocco archivio" role="status" hidden></p>
+<div id="filtri" class="chips" role="group" aria-label="Distretto"></div>
+<ul id="lista"></ul>
+<div id="piede">
+<p class="tasti">Tastiera: scrivi per cercare, <kbd>Invio</kbd> apre il primo quadro, <kbd>↓</kbd> <kbd>↑</kbd> scorrono l'elenco.</p>
+<p id="conto"></p>
+<div id="dati"><button id="esporta" type="button">Esporta dati</button><button id="importa" type="button">Importa dati</button><input id="file" type="file" accept=".json,application/json" hidden></div>
+<p id="esitodati" role="status"></p>
+</div>
+</main>
+
 <main id="scheda" hidden>
+<div id="lavoro">
 <div id="campi"></div>
+<div id="uscita">
 <div id="versioni" class="chips" role="group" aria-label="Versione"></div>
 <p id="avviso" role="status" hidden></p>
 <textarea id="testo" aria-label="Testo da copiare" spellcheck="false"></textarea>
 <p id="nota"></p>
-<h2>Precauzioni</h2><ul id="prec"></ul>
-<h2>Torna dal medico se</h2><ul id="segnali"></ul>
-<h2>Prima di prescrivere</h2><ul id="medico"></ul>
-<h2>Dove le fonti divergono</h2><ul id="diverge"></ul>
-<h2>Fonti</h2><p class="fonte">Non entrano nel testo copiato.</p><ul id="fonti"></ul>
-<h2>Stato del testo</h2><p id="stato"></p><button id="approva" type="button"></button>
 <div id="barra"><div class="in">
 <div id="esito" role="status" hidden><span id="esitot"></span><button id="riscritto" type="button">L'ho riscritto da capo</button></div>
 <button id="copia" type="button">Copia</button>
 </div></div>
+<p class="tasti" style="margin-top:8px">Tastiera: <kbd>Tab</kbd> tra i gruppi, <kbd>←</kbd> <kbd>→</kbd> nel gruppo, <kbd>Ctrl</kbd>+<kbd>Invio</kbd> copia, <kbd>Esc</kbd> torna all'elenco.</p>
+</div>
+</div>
+<div id="info">
+<section><h2>Precauzioni</h2><ul id="prec"></ul></section>
+<section><h2>Torna dal medico se</h2><ul id="segnali"></ul></section>
+<section><h2>Prima di prescrivere</h2><ul id="medico"></ul></section>
+<section><h2>Dove le fonti divergono</h2><ul id="diverge"></ul></section>
+<section><h2>Fonti</h2><p class="fonte">Non entrano nel testo copiato.</p><ul id="fonti"></ul></section>
+<section><h2>Stato del testo</h2><p id="stato"></p><p class="blocco archivio" hidden></p><button id="approva" type="button"></button></section>
+</div>
 </main>
 <script>
 {
@@ -104,7 +144,6 @@ Si richiede rieducazione funzionale della spalla con:
 – rinforzo progressivo dei centratori/stabilizzatori dinamici (cuffia), dall'isometria;
 – controllo scapolo-toracico (trapezio medio-inferiore, dentato anteriore) ed esercizi a casa.
 Associare: {onde}. Carico: {carico}.
-Precauzioni: se dolorosi, evitare "empty can" ed elevazione oltre 90° sotto carico.
 Sedute: {sedute}. Rivalutazione ortopedica entro 12 settimane.
 Rivalutare prima se: dolore improvviso e violento, febbre, perdita di forza, più rigidità.`},
  {l:'Acuta',
@@ -133,7 +172,7 @@ Associare: terapia manuale. Carico: {carico}.
 Precauzioni: stretching graduale, senza dolore intenso o irradiato al braccio.
 Sedute: {sedute}. Rivalutazione ortopedica entro 12 settimane.
 Rivalutare prima se: articolarità in peggioramento, dolore notturno, febbre, perdita di forza.`}],
- prec:['Fase cronica: "empty can" ed elevazione oltre 90° sotto carico solo se non dolorosi. Viene dal tuo modello del 7 ottobre: nelle fonti lette non l\'ho trovato.','Fase acuta: l\'esercizio spesso non è tollerato; il rinforzo riprende a dolore acuto risolto.','Rigidità: stretching graduale, attenzione al dolore irradiato.'],
+ prec:['Fase acuta: l\'esercizio spesso non è tollerato; il rinforzo riprende a dolore acuto risolto.','Rigidità: stretching graduale, attenzione al dolore irradiato.'],
  segnali:['Dolore improvviso e violento, o non controllato','Febbre o brividi','Deformità sospetta, o sospetto o storia di tumore','Perdita di forza o spalla che non si solleva più','Rigidità che aumenta','Dolore o limitazione importanti dopo 12 settimane di cure'],
  medico:['In fase acuta valuta prima il controllo del dolore: infiltrazione o lavaggio ecoguidato, spesso necessari.','Se il quadro resiste al primo trattamento, la linea guida 2025 raccomanda il lavaggio ecoguidato (grado B).','Onde d\'urto: verifica tu le controindicazioni. Dose e numero di applicazioni li definisce chi le esegue.'],
  diverge:['Esercizio: la linea guida 2025 lo raccomanda per la tendinopatia di cuffia (grado A); la revisione del 2020 non trovava studi specifici sulla forma calcifica.','Ultrasuoni terapeutici: la linea guida 2025 li sconsiglia (grado C); la revisione del 2020 riporta un beneficio solo a breve termine, con prove limitate. Nel testo non ci sono.','Onde d\'urto e fase: le revisioni del 2022 e del 2025 segnalano risposta minore nei depositi duri. La chat del 7 ottobre le dava più efficaci proprio nei tipi I-II.'],
@@ -143,27 +182,46 @@ Rivalutare prima se: articolarità in peggioramento, dolore notturno, febbre, pe
 
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const impronta=q=>{let h=5381;for(const c of JSON.stringify([q.fasi,LATO,SEDUTE]))h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
-let db=null,val={},usi=[],dist='Tutti',Q=null,sel={},ver='breve',mano=false,conferma=false,confAppr=false,ultimo=null;
+const impronta=q=>{let h=5381;for(const c of JSON.stringify([q.fasi,q.extra,q.senzaLato,LATO,SEDUTE]))h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
+let val={},usi=[],dist='Tutti',Q=null,sel={},ver='breve',mano=false,conferma=false,confAppr=false,ultimo=null;
+
+/* Archivio locale: solo approvazioni e usi (quadro, data, riscritto). Mai il testo. */
+const CHIAVE='frasario-fisioterapia-v1';
+let archivio=true;
+function carica(){
+ try{
+  localStorage.setItem(CHIAVE+'-prova','1');localStorage.removeItem(CHIAVE+'-prova');
+  const s=localStorage.getItem(CHIAVE);if(!s)return;
+  try{const d=JSON.parse(s);val=d.validazioni||{};usi=Array.isArray(d.usi)?d.usi:[]}
+  catch{localStorage.setItem(CHIAVE+'-illeggibile',s)} // non buttare dati rovinati
+ }catch{archivio=false}
+}
+function salva(){
+ try{localStorage.setItem(CHIAVE,JSON.stringify({versione:1,validazioni:val,usi}));archivio=true}catch{archivio=false}
+ mostraArchivio();return archivio;
+}
+function mostraArchivio(){
+ document.querySelectorAll('.archivio').forEach(p=>{p.hidden=archivio;p.textContent=archivio?'':'Il browser blocca il salvataggio: approvazioni e conteggio valgono solo finché questa pagina resta aperta. Prima di chiuderla usa Esporta dati. La copia funziona comunque.'});
+}
 
 const fase=()=>Q.fasi[sel.fase];
-const campi=()=>[LATO,{id:'fase',n:'Fase',o:Q.fasi},{id:'carico',n:'Carico concesso',o:fase().carico},...(fase().onde?[{id:'onde',n:'Onde d\'urto',o:fase().onde}]:[]),SEDUTE];
+const campi=()=>[...(Q.senzaLato?[]:[LATO]),{id:'fase',n:'Fase',o:Q.fasi},...(Q.extra||[]),{id:'carico',n:'Carico concesso',o:fase().carico},...(fase().onde?[{id:'onde',n:'Onde d\'urto',o:fase().onde}]:[]),SEDUTE];
 const genera=()=>fase()[ver].replace(/\{(\w+)\}/g,(_,k)=>campi().find(c=>c.id===k).o[sel[k]]?.t??DD);
 const valido=q=>val[q.id]?.impronta===impronta(q);
 const chips=(o,on,a)=>o.map((x,i)=>`<button type="button" ${a}="${i}" aria-pressed="${i===on}">${esc(x.l)}</button>`).join('');
+const risultati=()=>{const t=norm($('cerca').value).split(/\s+/).filter(Boolean);return QUADRI.filter(q=>(dist==='Tutti'||q.d===dist)&&t.every(w=>norm(q.n+' '+q.d+' '+(q.k||'')).includes(w)))};
 
 function home(){
- const ds=['Tutti',...new Set(QUADRI.map(q=>q.d))],t=norm($('cerca').value).split(/\s+/).filter(Boolean);
+ const ds=['Tutti',...new Set(QUADRI.map(q=>q.d))];
  $('filtri').innerHTML=chips(ds.map(l=>({l})),ds.indexOf(dist),'data-d');
- const r=QUADRI.filter(q=>(dist==='Tutti'||q.d===dist)&&t.every(w=>norm(q.n+' '+q.d+' '+(q.k||'')).includes(w)));
- $('lista').innerHTML=r.map(q=>q.fasi?`<li><button type="button" data-q="${q.id}"><span>${esc(q.n)}</span><small class="tag ${valido(q)?'ok':''}">${valido(q)?'Validato':'Bozza'}</small></button></li>`:`<li><div><span>${esc(q.n)}</span><small>da scrivere</small></div></li>`).join('')||'<li><div>Nessun quadro trovato</div></li>';
+ $('lista').innerHTML=risultati().map(q=>q.fasi?`<li><button type="button" data-q="${q.id}"><span>${esc(q.n)}</span><small class="tag ${valido(q)?'ok':''}">${valido(q)?'Validato':'Bozza'}</small></button></li>`:`<li><div><span>${esc(q.n)}</span><small>da scrivere</small></div></li>`).join('')||'<li><div>Nessun quadro trovato</div></li>';
  const n=usi.filter(u=>u.riscritto).length;
- $('conto').textContent=db?`Usi registrati: ${usi.length}. Riscritti da capo: ${n}. Si contano solo quadro e data, mai il testo.`:'Conteggio degli usi non disponibile in questa vista.';
+ $('conto').textContent=`Usi registrati: ${usi.length}. Riscritti da capo: ${n}. Si contano solo quadro e data, mai il testo.`;
 }
 function altezza(){const t=$('testo');t.style.height='auto';t.style.height=t.scrollHeight+4+'px'}
 function controlli(){
  const v=$('testo').value,n=v.split(DD).length-1;
- $('avviso').hidden=!n;$('avviso').textContent=n?`Attenzione: ${n===1?'manca 1 dato':'mancano '+n+' dati'}, segnato con ${DD}.${sel.lato==null&&!mano?' Scegli il lato.':''}`:'';
+ $('avviso').hidden=!n;$('avviso').textContent=n?`Attenzione: ${n===1?'manca 1 dato':'mancano '+n+' dati'}, segnato con ${DD}.${!Q.senzaLato&&sel.lato==null&&!mano?' Scegli il lato.':''}`:'';
  $('copia').className=n?'att':'';$('copia').textContent=conferma?'Copia lo stesso, incompleto':'Copia';
  $('nota').textContent=mano?'Modificato a mano: se tocchi un campo, il testo riparte dal modello.':'Puoi correggere il testo qui sopra prima di copiare.';
 }
@@ -175,62 +233,95 @@ function disegna(){
 function stato(){
  const ok=valido(Q);
  $('sotto').innerHTML=`<span class="tag ${ok?'ok':''}">${ok?'Validato':'Bozza, da validare'}</span>`;
- $('stato').textContent=ok?`Validato il ${new Date(val[Q.id].quando).toLocaleDateString('it-IT')}. Se il modello cambia, torna in bozza.`:'Bozza. L\'approvazione vale per le tre fasi e per le due versioni.';
+ $('stato').textContent=ok?`Validato il ${new Date(val[Q.id].quando).toLocaleDateString('it-IT')}. Se il modello cambia, torna in bozza.`:`Bozza. L'approvazione vale per ${Q.fasi.length===1?'la fase':'le '+Q.fasi.length+' fasi'} e per le due versioni.`;
  $('approva').textContent=ok?'Riporta in bozza':confAppr?'Confermo: ho letto tutte le fasi':'Approvo questo quadro';
 }
 function apri(id){
  Q=QUADRI.find(q=>q.fasi&&q.id===id)||null;
  $('home').hidden=!!Q;$('cerca').hidden=!!Q;$('scheda').hidden=!Q;$('indietro').hidden=!Q;$('sotto').hidden=!Q;$('esito').hidden=true;confAppr=false;
  $('titolo').textContent=Q?Q.n:'Frasario fisioterapia';
- if(!Q){home();return}
- sel={fase:0,carico:0,onde:0,sedute:0};
+ document.title=Q?Q.n+' · Frasario':'Frasario fisioterapia';
+ document.body.classList.toggle('in-scheda',!!Q);mostraArchivio();
+ if(!Q){home();$('cerca').focus();$('cerca').select();return}
+ sel={fase:0,carico:0,onde:0,sedute:SEDUTE.def};for(const c of Q.extra||[])sel[c.id]=c.def??null;
  for(const k of['prec','segnali','medico','diverge'])$(k).innerHTML=Q[k].map(x=>`<li>${esc(x)}</li>`).join('');
- $('fonti').innerHTML=Q.fonti.map(f=>`<li><a href="${esc(f[1])}">${esc(f[0])}</a>${f[2]?' ('+esc(f[2])+')':''}</li>`).join('')+`<li>Tutte consultate il ${esc(Q.letto)}</li>`;
+ $('fonti').innerHTML=Q.fonti.map(f=>`<li><a href="${esc(f[1])}" target="_blank" rel="noopener noreferrer">${esc(f[0])}</a>${f[2]?' ('+esc(f[2])+')':''}</li>`).join('')+`<li>Tutte consultate il ${esc(Q.letto)}</li>`;
  disegna();stato();testo();scrollTo(0,0);
+ $('campi').querySelector('button')?.focus({preventScroll:true});
 }
 async function scrivi(t){
  try{await navigator.clipboard.writeText(t);return true}catch{}
  try{$('testo').focus();$('testo').select();return document.execCommand('copy')}catch{return false}
 }
-const avvisaDb=()=>{$('esitot').textContent='Non salvato: riprova.';$('riscritto').hidden=true;$('esito').hidden=false};
 
 $('cerca').addEventListener('input',home);
-$('filtri').addEventListener('click',e=>{const b=e.target.closest('button');if(b){dist=b.textContent;home()}});
+$('cerca').addEventListener('keydown',e=>{
+ if(e.key==='Enter'){const q=risultati().find(q=>q.fasi);if(q){e.preventDefault();location.hash=q.id}}
+ if(e.key==='ArrowDown'){const b=$('lista').querySelector('button');if(b){e.preventDefault();b.focus()}}
+});
+$('lista').addEventListener('keydown',e=>{
+ if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();
+ const bs=[...$('lista').querySelectorAll('button')],i=bs.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1);
+ (i<0?$('cerca'):bs[Math.min(i,bs.length-1)]).focus();
+});
+$('filtri').addEventListener('click',e=>{const b=e.target.closest('button');if(b){dist=b.textContent;home();$('filtri').querySelector(`[data-d="${b.dataset.d}"]`).focus()}});
 $('lista').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)location.hash=b.dataset.q});
 $('indietro').addEventListener('click',()=>{location.hash='quadri'});
 addEventListener('hashchange',()=>apri(location.hash.slice(1)));
 $('campi').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c,i=+b.dataset.i;sel[c]=i;if(c==='fase'){sel.carico=0;sel.onde=0}disegna();testo();document.querySelector(`[data-c="${c}"][data-i="${i}"]`).focus({preventScroll:true});$('esito').hidden=true});
-$('versioni').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ver=b.dataset.v==='0'?'breve':'completa';disegna();testo();$('esito').hidden=true}});
+$('versioni').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ver=b.dataset.v==='0'?'breve':'completa';disegna();testo();$('esito').hidden=true;$('versioni').querySelector(`[data-v="${b.dataset.v}"]`).focus({preventScroll:true})}});
 $('testo').addEventListener('input',()=>{mano=true;conferma=false;altezza();controlli()});
+/* frecce sinistra/destra dentro un gruppo di scelte */
+document.addEventListener('keydown',e=>{
+ const g=e.target.closest?.('.chips');
+ if(g&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){const bs=[...g.querySelectorAll('button')],i=bs.indexOf(e.target)+(e.key==='ArrowRight'?1:-1);if(bs[i]){e.preventDefault();bs[i].focus()}return}
+ if(!Q){ // in elenco: qualsiasi lettera va nella ricerca
+  if(e.key.length===1&&e.key!==' '&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.target!==$('cerca')&&e.target.tagName!=='INPUT')$('cerca').focus();
+  return}
+ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('copia').click();return}
+ if(e.key==='Escape'){if(e.target===$('testo')){$('testo').blur();return}location.hash='quadri'}
+});
 $('copia').addEventListener('click',async()=>{
  const t=$('testo').value;
  if(t.includes(DD)&&!conferma){conferma=true;controlli();$('avviso').scrollIntoView({block:'center'});return}
  const ok=await scrivi(t);conferma=false;controlli();
- $('esito').hidden=false;$('esitot').textContent=ok?'Copiato':'Copia non riuscita: seleziona il testo a mano.';$('riscritto').hidden=!ok||!db;$('riscritto').disabled=false;
- if(!ok||!db)return;
+ $('esito').hidden=false;$('esitot').textContent=ok?'Copiato':'Copia non riuscita: seleziona il testo a mano.';$('riscritto').hidden=!ok;$('riscritto').disabled=false;
+ if(!ok)return;
  if(ultimo&&ultimo.quadro===Q.id&&Date.now()-ultimo.ms<6e5)return; // due copie ravvicinate = un uso
- const u={quadro:Q.id,quando:new Date().toISOString(),riscritto:false},id='u'+Date.now();ultimo={id,quadro:Q.id,ms:Date.now(),u};
- try{await db.doc('usi/'+id).set(u);usi.push(u)}catch{ultimo=null;$('riscritto').hidden=true}
+ const u={id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),quadro:Q.id,quando:new Date().toISOString(),riscritto:false};
+ usi.push(u);ultimo={quadro:Q.id,ms:Date.now(),u};salva();
 });
-$('riscritto').addEventListener('click',async()=>{if(!ultimo)return;$('riscritto').disabled=true;try{await db.doc('usi/'+ultimo.id).update({riscritto:true});ultimo.u.riscritto=true;$('esitot').textContent='Segnato come riscritto'}catch{avvisaDb()}});
-$('approva').addEventListener('click',async()=>{
- if(!db){$('stato').textContent='Qui non posso salvare l\'approvazione: apri la pagina dal tuo account Claude.';return}
+$('riscritto').addEventListener('click',()=>{if(!ultimo)return;ultimo.u.riscritto=true;$('riscritto').disabled=true;salva();$('esitot').textContent=archivio?'Segnato come riscritto':'Segnato solo per questa sessione'});
+$('approva').addEventListener('click',()=>{
  const ok=valido(Q);if(!ok&&!confAppr){confAppr=true;stato();return}
- const v={impronta:ok?'':impronta(Q),quando:new Date().toISOString()};
- try{await db.doc('validazioni/'+Q.id).set(v);val[Q.id]=v;confAppr=false;stato()}catch{$('stato').textContent='Approvazione non salvata: riprova.'}
+ val[Q.id]={impronta:ok?'':impronta(Q),quando:new Date().toISOString()};confAppr=false;salva();stato();
 });
-addEventListener('resize',()=>Q&&altezza());document.fonts?.ready.then(()=>Q&&altezza());
 
-const hot=window.claude?.hot;
-const avvio=d=>{apri(location.hash.slice(1)||d?.q||'');if(Q&&d?.q===Q.id&&Q.fasi[d.sel?.fase]){sel=d.sel;ver=d.ver;disegna();testo();if(d.mano){$('testo').value=d.t;mano=true;altezza();controlli()}}};
-hot?.snapshot?.(()=>({q:Q?.id,sel,ver,mano,t:mano?$('testo').value:''}));
-if(hot?.ready)hot.ready(avvio);else avvio(hot?.data);
-(async()=>{try{
- const d=await window.claude?.use?.('db');if(!d)return;
- const [a,b]=await Promise.all([d.collection('validazioni').get(),d.collection('usi').get()]);
- a.docs.forEach(s=>val[s.id]=s.data());usi=b.docs.map(s=>({...s.data()}));db=d;
- if(Q)stato();home();
-}catch{}})();
+/* Esporta e importa: un file JSON con approvazioni e usi */
+$('esporta').addEventListener('click',()=>{
+ const b=new Blob([JSON.stringify({app:'frasario-fisioterapia',versione:1,esportato:new Date().toISOString(),validazioni:val,usi},null,1)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='frasario-dati-'+new Date().toISOString().slice(0,10)+'.json';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ $('esitodati').textContent=`Esportati ${usi.length} usi e ${Object.keys(val).length} stati di approvazione.`;
+});
+$('importa').addEventListener('click',()=>$('file').click());
+$('file').addEventListener('change',async()=>{
+ const f=$('file').files[0];$('file').value='';if(!f)return;
+ try{
+  const d=JSON.parse(await f.text());
+  if(d?.app!=='frasario-fisioterapia'||typeof d.validazioni!=='object'||!Array.isArray(d.usi))throw 0;
+  const s=x=>typeof x==='string';let nu=0,nv=0;
+  const ids=new Set(usi.map(u=>u.id));
+  for(const u of d.usi)if(u&&s(u.id)&&s(u.quadro)&&s(u.quando)&&!ids.has(u.id)){usi.push({id:u.id,quadro:u.quadro,quando:u.quando,riscritto:u.riscritto===true});ids.add(u.id);nu++}
+  for(const[k,v]of Object.entries(d.validazioni||{}))if(v&&s(v.impronta)&&s(v.quando)&&!(val[k]&&val[k].quando>=v.quando)){val[k]={impronta:v.impronta,quando:v.quando};nv++}
+  salva();home();
+  $('esitodati').textContent=`Importati ${nu} usi nuovi e ${nv} stati di approvazione.${archivio?'':' Non salvati: il browser blocca il salvataggio.'}`;
+ }catch{$('esitodati').textContent='File non riconosciuto: nessun dato importato.'}
+});
+addEventListener('resize',()=>Q&&altezza());
+
+carica();
+apri(location.hash.slice(1));
 }
 </script>
 </body>
