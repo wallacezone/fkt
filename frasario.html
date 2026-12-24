@@ -69,7 +69,7 @@ header .tag.ok{background:#d7f0ee;color:#0a3f43}
  header{padding-block:14px 16px}header button{margin-bottom:8px}
  .in-scheda #testa{max-width:1240px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}
  .in-scheda header button{margin:0}.in-scheda header p{margin:0}.in-scheda h1{font-size:28px}
- #lavoro{display:grid;grid-template-columns:400px minmax(0,1fr);gap:0 36px;align-items:start}
+ #lavoro{max-width:980px}
  #versioni{margin-top:16px}
  #scheda{padding-bottom:48px}
  #barra{position:static;border-top:0;padding:12px 0 0;background:none}
@@ -126,63 +126,56 @@ header .tag.ok{background:#d7f0ee;color:#0a3f43}
 <script>
 {
 const DD='[da definire]';
-const LATO={id:'lato',n:'Lato',o:[{l:'Destra',t:'destra'},{l:'Sinistra',t:'sinistra'}]}; // nessun lato preselezionato
-const SEDUTE={id:'sedute',n:'Numero di sedute',def:0,o:[{l:'Decide il fisioterapista',t:'decide il fisioterapista'},{l:'5',t:'5'},{l:'10',t:'10'},{l:'15',t:'15'}]};
-
-/* Un quadro: campi comuni + una voce per fase. I testi usano {lato} {carico} {onde} {sedute}. */
+/* Un quadro: una voce per fase, con testo breve e completo. Campi in più (extra) solo se cambiano il trattamento. */
 const QUADRI=[
-{id:'spalla-calcifica',n:'Tendinopatia calcifica di spalla',d:'Spalla',k:'cuffia calcificazione sovraspinato onde urto',
+{id:'spalla-calcifica',n:'Tendinopatia calcifica di spalla',d:'Spalla',k:'cuffia calcificazione sovraspinato',
  fasi:[
  {l:'Cronica',
-  carico:[{l:'Progressivo',t:'progressivo, dolore al massimo lieve'},{l:'Senza pesi',t:'solo attivo, senza pesi'},{l:'Da definire',t:DD}],
-  onde:[{l:'No',t:'terapia manuale, se utile'},{l:'Sì, focalizzate',t:'onde d\'urto focalizzate, se indicate'}],
-  breve:'Tendinopatia calcifica, spalla {lato}, cronica. Mobilità, rinforzo di centratori/stabilizzatori dinamici e scapolari. Carico: {carico}. Associare: {onde}. Sedute: {sedute}. Rivalutare entro 12 settimane.',
-  completa:`Diagnosi: tendinopatia calcifica della cuffia dei rotatori, spalla {lato}, fase cronica.
+  breve:'Tendinopatia calcifica di cuffia, fase cronica. Mobilità, rinforzo progressivo di centratori/stabilizzatori dinamici e scapolari; terapie fisiche. Rivalutare entro 12 settimane.',
+  completa:`Diagnosi: tendinopatia calcifica della cuffia dei rotatori, fase cronica.
 Obiettivi: ridurre il dolore, recuperare articolarità e funzione.
 Si richiede rieducazione funzionale della spalla con:
 – recupero articolare gleno-omerale (flessione, abduzione sul piano scapolare, rotazioni);
 – rinforzo progressivo dei centratori/stabilizzatori dinamici (cuffia), dall'isometria;
 – controllo scapolo-toracico (trapezio medio-inferiore, dentato anteriore) ed esercizi a casa.
-Associare: {onde}. Carico: {carico}.
-Sedute: {sedute}. Rivalutazione ortopedica entro 12 settimane.
+Associare: terapie fisiche.
+Rivalutazione ortopedica entro 12 settimane.
 Rivalutare prima se: dolore improvviso e violento, febbre, perdita di forza, più rigidità.`},
  {l:'Acuta',
-  carico:[{l:'Nessun carico',t:'nessuno'},{l:'Da definire',t:DD}],
-  breve:'Tendinopatia calcifica di cuffia, spalla {lato}, fase acuta dolorosa. Educazione, riposo relativo, mobilità assistita solo se tollerata; rinforzo a dolore acuto risolto. Carico: {carico}. Sedute: {sedute}. Rivalutare se il dolore non si riduce.',
-  completa:`Diagnosi: tendinopatia calcifica della cuffia dei rotatori, spalla {lato}, fase acuta.
+  breve:'Tendinopatia calcifica di cuffia, fase acuta dolorosa. Educazione, riposo relativo, mobilità assistita solo se tollerata; terapie fisiche; rinforzo a dolore acuto risolto.',
+  completa:`Diagnosi: tendinopatia calcifica della cuffia dei rotatori, fase acuta.
 Obiettivi: controllare il dolore e conservare l'articolarità possibile.
 Si richiede:
 – educazione, posizioni di scarico e riposo relativo, senza immobilizzazione prolungata;
 – esercizi pendolari e mobilità assistita, solo se tollerati;
 – rinforzo della cuffia (centratori/stabilizzatori dinamici) solo a dolore acuto risolto.
-Associare: nessuna terapia fisica in questa fase. Carico: {carico}.
+Associare: terapie fisiche.
 Precauzioni: non forzare l'articolarità; sospendere gli esercizi che riaccendono il dolore.
-Sedute: {sedute}. Rivalutazione ortopedica prima del rinforzo.
+Rivalutazione ortopedica prima del rinforzo.
 Rivalutare prima se: dolore non controllato, febbre o brividi, spalla che non si solleva più.`},
  {l:'Rigidità residua',
-  carico:[{l:'Progressivo',t:'progressivo, dolore al massimo lieve'},{l:'Senza pesi',t:'solo attivo, senza pesi'},{l:'Da definire',t:DD}],
-  breve:'Rigidità residua dopo tendinopatia calcifica di cuffia, spalla {lato}. Mobilizzazione, stretching capsulare graduale, poi rinforzo dei centratori/stabilizzatori dinamici. Carico: {carico}. Sedute: {sedute}. Rivalutare entro 12 settimane.',
-  completa:`Diagnosi: rigidità residua dopo tendinopatia calcifica di cuffia, spalla {lato}.
+  breve:'Rigidità residua dopo tendinopatia calcifica di cuffia. Mobilizzazione, stretching capsulare graduale, poi rinforzo dei centratori/stabilizzatori dinamici; terapie fisiche. Rivalutare entro 12 settimane.',
+  completa:`Diagnosi: rigidità residua dopo tendinopatia calcifica della cuffia dei rotatori.
 Obiettivi: recuperare l'articolarità passiva e attiva, poi forza e funzione.
 Si richiede rieducazione funzionale della spalla con:
 – mobilizzazione passiva e attiva gleno-omerale su più piani;
 – stretching capsulare graduale a fine corsa ed esercizi quotidiani a casa;
 – poi rinforzo dei centratori/stabilizzatori dinamici (cuffia) e controllo scapolo-toracico.
-Associare: terapia manuale. Carico: {carico}.
+Associare: terapia manuale e terapie fisiche.
 Precauzioni: stretching graduale, senza dolore intenso o irradiato al braccio.
-Sedute: {sedute}. Rivalutazione ortopedica entro 12 settimane.
+Rivalutazione ortopedica entro 12 settimane.
 Rivalutare prima se: articolarità in peggioramento, dolore notturno, febbre, perdita di forza.`}],
  prec:['Fase acuta: l\'esercizio spesso non è tollerato; il rinforzo riprende a dolore acuto risolto.','Rigidità: stretching graduale, attenzione al dolore irradiato.'],
  segnali:['Dolore improvviso e violento, o non controllato','Febbre o brividi','Deformità sospetta, o sospetto o storia di tumore','Perdita di forza o spalla che non si solleva più','Rigidità che aumenta','Dolore o limitazione importanti dopo 12 settimane di cure'],
- medico:['In fase acuta valuta prima il controllo del dolore: infiltrazione o lavaggio ecoguidato, spesso necessari.','Se il quadro resiste al primo trattamento, la linea guida 2025 raccomanda il lavaggio ecoguidato (grado B).','Onde d\'urto: verifica tu le controindicazioni. Dose e numero di applicazioni li definisce chi le esegue.'],
- diverge:['Esercizio: la linea guida 2025 lo raccomanda per la tendinopatia di cuffia (grado A); la revisione del 2020 non trovava studi specifici sulla forma calcifica.','Ultrasuoni terapeutici: la linea guida 2025 li sconsiglia (grado C); la revisione del 2020 riporta un beneficio solo a breve termine, con prove limitate. Nel testo non ci sono.','Onde d\'urto e fase: le revisioni del 2022 e del 2025 segnalano risposta minore nei depositi duri. La chat del 7 ottobre le dava più efficaci proprio nei tipi I-II.'],
+ medico:['In fase acuta valuta prima il controllo del dolore: infiltrazione o lavaggio ecoguidato, spesso necessari.','Se il quadro resiste al primo trattamento, la linea guida 2025 raccomanda il lavaggio ecoguidato (grado B).','Terapie fisiche: il testo resta generico. Scelta, dose e controindicazioni le valuta chi le esegue.'],
+ diverge:['Esercizio: la linea guida 2025 lo raccomanda per la tendinopatia di cuffia (grado A); la revisione del 2020 non trovava studi specifici sulla forma calcifica.','Ultrasuoni terapeutici: la linea guida 2025 li sconsiglia (grado C); la revisione del 2020 riporta un beneficio solo a breve termine, con prove limitate. Il testo dice solo "terapie fisiche".','Onde d\'urto e fase: le revisioni del 2022 e del 2025 segnalano risposta minore nei depositi duri. La chat del 7 ottobre le dava più efficaci proprio nei tipi I-II.'],
  fonti:[['Desmeules e coll., linea guida JOSPT, aprile 2025','https://www.orthopt.org/uploads/content_files/files/Rotator_Cuff_CPG.pdf','letta in parte: raccomandazioni e riabilitazione'],['Moya e coll., revisione SICOT-J, 20 febbraio 2025','https://www.sicot-j.org/articles/sicotj/full_html/2025/01/sicotj240072/sicotj240072.html',''],['Ricci e coll., revisione narrativa, Diagnostics, 8 dicembre 2022','https://www.mdpi.com/2075-4418/12/12/3097','fasi della malattia'],['Simpson e coll., revisione sistematica, J Rehabil Med, agosto 2020','https://www.medicaljournals.se/jrm/content/html/10.2340/16501977-2725','18 studi, tutti ad alto rischio di errore']],
  letto:'24 dicembre 2026'},
 {n:'Lesione di cuffia, conservativa',d:'Spalla'},{n:'Capsulite adesiva',d:'Spalla',k:'spalla congelata'},{n:'Frattura di omero prossimale',d:'Spalla'},{n:'Frattura di polso',d:'Polso',k:'radio distale colles'},{n:'Lombalgia',d:'Schiena',k:'mal di schiena rachide'},{n:'Gonartrosi',d:'Ginocchio',k:'artrosi'},{n:'Protesi di ginocchio',d:'Ginocchio',k:'ptg'},{n:'Protesi d\'anca',d:'Anca',k:'pta'},{n:'Frattura di femore prossimale operata',d:'Anca',k:'collo pertrocanterica chiodo endoprotesi'},{n:'Frattura di caviglia',d:'Caviglia',k:'malleolo'},{n:'Distorsione di caviglia',d:'Caviglia',k:'trauma'}];
 
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const impronta=q=>{let h=5381;for(const c of JSON.stringify([q.fasi,q.extra,q.senzaLato,LATO,SEDUTE]))h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
+const impronta=q=>{let h=5381;for(const c of JSON.stringify([q.fasi,q.extra]))h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
 let val={},usi=[],dist='Tutti',Q=null,sel={},ver='breve',mano=false,conferma=false,confAppr=false,ultimo=null;
 
 /* Archivio locale: solo approvazioni e usi (quadro, data, riscritto). Mai il testo. */
@@ -205,7 +198,7 @@ function mostraArchivio(){
 }
 
 const fase=()=>Q.fasi[sel.fase];
-const campi=()=>[...(Q.senzaLato?[]:[LATO]),{id:'fase',n:'Fase',o:Q.fasi},...(Q.extra||[]),{id:'carico',n:'Carico concesso',o:fase().carico},...(fase().onde?[{id:'onde',n:'Onde d\'urto',o:fase().onde}]:[]),SEDUTE];
+const campi=()=>[{id:'fase',n:'Fase',o:Q.fasi},...(Q.extra||[])];
 const genera=()=>fase()[ver].replace(/\{(\w+)\}/g,(_,k)=>campi().find(c=>c.id===k).o[sel[k]]?.t??DD);
 const valido=q=>val[q.id]?.impronta===impronta(q);
 const chips=(o,on,a)=>o.map((x,i)=>`<button type="button" ${a}="${i}" aria-pressed="${i===on}">${esc(x.l)}</button>`).join('');
@@ -221,7 +214,7 @@ function home(){
 function altezza(){const t=$('testo');t.style.height='auto';t.style.height=t.scrollHeight+4+'px'}
 function controlli(){
  const v=$('testo').value,n=v.split(DD).length-1;
- $('avviso').hidden=!n;$('avviso').textContent=n?`Attenzione: ${n===1?'manca 1 dato':'mancano '+n+' dati'}, segnato con ${DD}.${!Q.senzaLato&&sel.lato==null&&!mano?' Scegli il lato.':''}`:'';
+ $('avviso').hidden=!n;$('avviso').textContent=n?`Attenzione: ${n===1?'manca 1 dato':'mancano '+n+' dati'}, segnato con ${DD}.`:'';
  $('copia').className=n?'att':'';$('copia').textContent=conferma?'Copia lo stesso, incompleto':'Copia';
  $('nota').textContent=mano?'Modificato a mano: se tocchi un campo, il testo riparte dal modello.':'Puoi correggere il testo qui sopra prima di copiare.';
 }
@@ -243,7 +236,7 @@ function apri(id){
  document.title=Q?Q.n+' · Frasario':'Frasario fisioterapia';
  document.body.classList.toggle('in-scheda',!!Q);mostraArchivio();
  if(!Q){home();$('cerca').focus();$('cerca').select();return}
- sel={fase:0,carico:0,onde:0,sedute:SEDUTE.def};for(const c of Q.extra||[])sel[c.id]=c.def??null;
+ sel={fase:0};for(const c of Q.extra||[])sel[c.id]=c.def??null;
  for(const k of['prec','segnali','medico','diverge'])$(k).innerHTML=Q[k].map(x=>`<li>${esc(x)}</li>`).join('');
  $('fonti').innerHTML=Q.fonti.map(f=>`<li><a href="${esc(f[1])}" target="_blank" rel="noopener noreferrer">${esc(f[0])}</a>${f[2]?' ('+esc(f[2])+')':''}</li>`).join('')+`<li>Tutte consultate il ${esc(Q.letto)}</li>`;
  disegna();stato();testo();scrollTo(0,0);
@@ -268,7 +261,7 @@ $('filtri').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 $('lista').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)location.hash=b.dataset.q});
 $('indietro').addEventListener('click',()=>{location.hash='quadri'});
 addEventListener('hashchange',()=>apri(location.hash.slice(1)));
-$('campi').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c,i=+b.dataset.i;sel[c]=i;if(c==='fase'){sel.carico=0;sel.onde=0}disegna();testo();document.querySelector(`[data-c="${c}"][data-i="${i}"]`).focus({preventScroll:true});$('esito').hidden=true});
+$('campi').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c,i=+b.dataset.i;sel[c]=i;disegna();testo();document.querySelector(`[data-c="${c}"][data-i="${i}"]`).focus({preventScroll:true});$('esito').hidden=true});
 $('versioni').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ver=b.dataset.v==='0'?'breve':'completa';disegna();testo();$('esito').hidden=true;$('versioni').querySelector(`[data-v="${b.dataset.v}"]`).focus({preventScroll:true})}});
 $('testo').addEventListener('input',()=>{mano=true;conferma=false;altezza();controlli()});
 /* frecce sinistra/destra dentro un gruppo di scelte */

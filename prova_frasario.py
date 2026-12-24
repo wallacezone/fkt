@@ -65,7 +65,6 @@ with sync_playwright() as p:
     for q in pronti:
         pg.goto(FILE + '#' + q); pg.wait_for_timeout(100)
         verifica(pg.is_visible('#scheda'), f'{q}: scheda aperta')
-        verifica(pg.locator('#campi [data-c=lato][aria-pressed=true]').count() == 0, f'{q}: lato non preselezionato')
         gs = gruppi(pg)
         if 'lato' in gs:  # senza lato: avviso e primo tocco non copia
             pg.evaluate("navigator.clipboard.writeText('X')"); pg.click('#copia')
@@ -99,7 +98,6 @@ with sync_playwright() as p:
 
     # 2. Testo modificato a mano, riscritto, approvazione
     pg.goto(FILE + '#spalla-calcifica'); pg.wait_for_timeout(100)
-    tocca(pg, 'lato', 0)
     pg.fill('#testo', 'prova a mano'); copia_e_attendi(pg)
     verifica(appunti(pg) == 'prova a mano' and 'a mano' in pg.inner_text('#nota'), 'testo modificato a mano copiato così com\'è')
     pg.click('#riscritto')
@@ -120,9 +118,9 @@ with sync_playwright() as p:
     pg.goto(FILE); pg.wait_for_timeout(200)
     pg.keyboard.type('calcif'); pg.keyboard.press('Enter'); pg.wait_for_timeout(100)
     verifica(pg.is_visible('#scheda'), 'tastiera: scrivere + Invio apre il quadro')
-    verifica(pg.evaluate("document.activeElement.dataset.c") == 'lato', 'tastiera: fuoco sul primo campo')
+    verifica(pg.evaluate("document.activeElement.dataset.c") == 'fase', 'tastiera: fuoco sul primo campo')
     pg.keyboard.press('ArrowRight'); pg.keyboard.press('Enter')
-    verifica(pg.locator('[data-c=lato][data-i="1"][aria-pressed=true]').count() == 1, 'tastiera: frecce + Invio scelgono il lato')
+    verifica(pg.locator('[data-c=fase][data-i="1"][aria-pressed=true]').count() == 1, 'tastiera: frecce + Invio scelgono la fase')
     pg.keyboard.press('Control+Enter'); pg.wait_for_function("document.getElementById('esitot').textContent=='Copiato'")
     verifica(appunti(pg) == pg.input_value('#testo'), 'tastiera: Ctrl+Invio copia')
     pg.focus('#testo'); pg.keyboard.press('Escape'); verifica(pg.is_visible('#scheda'), 'Esc nel testo non chiude la scheda')
@@ -148,7 +146,7 @@ with sync_playwright() as p:
     pg.screenshot(path='home_dati.png')
     print('overflow a 390 px:', pg.evaluate('document.documentElement.scrollWidth'))
     verifica(pg.evaluate('document.documentElement.scrollWidth') <= 390, 'nessuno scorrimento orizzontale sul telefono')
-    pg.goto(FILE + '#spalla-calcifica'); pg.wait_for_timeout(200); tocca(pg, 'lato', 0)
+    pg.goto(FILE + '#spalla-calcifica'); pg.wait_for_timeout(200)
     pg.evaluate('scrollTo(0,0)'); pg.screenshot(path='scheda_telefono.png', full_page=True)
     verifica(not errs, f'nessun errore JavaScript {errs}')
     verifica(not esterne, f'nessuna richiesta in rete {esterne}')
@@ -159,7 +157,7 @@ with sync_playwright() as p:
     c.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new DOMException('bloccato','SecurityError')}})")
     pg, errs = pagina(c)
     verifica(pg.is_visible('#home .archivio') and 'blocca il salvataggio' in pg.inner_text('#home .archivio'), 'bloccato: la pagina lo dice')
-    pg.goto(FILE + '#spalla-calcifica'); pg.wait_for_timeout(100); tocca(pg, 'lato', 0)
+    pg.goto(FILE + '#spalla-calcifica'); pg.wait_for_timeout(100)
     verifica(copia_e_attendi(pg) == 'Copiato' and appunti(pg) == pg.input_value('#testo'), 'bloccato: la copia funziona')
     pg.click('#approva'); pg.click('#approva')
     verifica(pg.inner_text('#sotto') == 'Validato' and pg.is_visible('#scheda .archivio'), 'bloccato: approvazione solo in sessione, con avviso')
@@ -173,7 +171,7 @@ with sync_playwright() as p:
     c, esterne = contesto(b, viewport={'width': 1366, 'height': 768})
     c.add_init_script("navigator.clipboard.writeText=()=>Promise.reject(new Error('negato'))")
     pg, errs = pagina(c)
-    pg.goto(FILE + '#spalla-calcifica'); pg.wait_for_timeout(100); tocca(pg, 'lato', 0)
+    pg.goto(FILE + '#spalla-calcifica'); pg.wait_for_timeout(100)
     verifica(copia_e_attendi(pg) == 'Copiato' and appunti(pg) == pg.input_value('#testo'), 'copia di riserva (execCommand) funziona')
     c.close()
 
