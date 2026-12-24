@@ -65,7 +65,7 @@ with sync_playwright() as p:
             if fasi(pg): pg.click(f'#campi [data-c=fase][data-i="{f}"]')
             t = pg.input_value('#testo')
             verifica(copia_e_attendi(pg) == 'Copiato' and appunti(pg) == t, f'{q} fase {f}: copiato identico')
-            verifica(t.endswith('Associare: terapie fisiche.') and 'Precauzioni' not in t, f'{q} fase {f}: finisce con terapie fisiche, senza precauzioni')
+            verifica('Associare' not in t and 'Precauzioni' not in t, f'{q} fase {f}: niente terapie fisiche generiche né precauzioni')
             verifica(not any(x in t for x in ('{', '}', 'undefined', 'null')), f'{q} fase {f}: nessun segnaposto')
             r = righe(t); mx = max(mx, r); verifica(r <= MAX, f'{q} fase {f}: {r} righe (max {MAX})')
             n += 1

@@ -18,9 +18,9 @@ Fonti consultate il 24 dicembre 2026, tutte a testo integrale. "Letta in parte" 
 
 **Gradi.** JOSPT: A = prove forti, B = moderate, C = deboli, D = discordanti, E = teoriche, F = opinione di esperti. Nella capsulite (2013) il grado è scritto a parole. NICE usa "offer" o "consider" per raccomandare e "do not offer" per sconsigliare.
 
-Ogni testo finisce con "Associare: terapie fisiche", generico per scelta del medico che usa il frasario: non viene da una fonte. Le terapie fisiche che le linee guida sconsigliano compaiono in "Dove le fonti divergono" e nella tabella qui sotto.
+Le terapie fisiche compaiono nel testo solo dove una linea guida letta le indica (riga "Terapie fisiche"). Dove le linee guida le sconsigliano o non le citano, il testo non ne parla: lombalgia (NICE NG59), gonartrosi e coxartrosi (NICE NG226: nessuna elettroterapia), protesi (NICE NG157 non le cita), lesione di cuffia e tendinopatia non calcifica (JOSPT 2025: no onde d'urto né ultrasuoni), instabilità cronica di caviglia, meniscopatia conservativa. Per la coxartrosi JOSPT 2025 ammette gli ultrasuoni solo con decisione condivisa e prove discordanti, mentre NICE li esclude: non li ho messi.
 
-I testi copiati non contengono una riga di precauzioni.
+La pagina mostra solo i testi e le fonti: le sezioni su segnali d'allarme, indicazioni per il medico e divergenze tra fonti sono state tolte.
 
 ## Frasi dei testi copiati
 
@@ -31,6 +31,7 @@ I testi copiati non contengono una riga di precauzioni.
 | Tendinopatia cuffia | Muscoli scapolari | JOSPT-CUFFIA | sez. esercizio, revisione Lafrance: beneficio a medio termine, prove basse | (nessun grado proprio) |
 | Tendinopatia cuffia | Esercizi a domicilio | JOSPT-CUFFIA | sez. esercizio: supervisionato non superiore al domicilio | (prove) |
 | Tendinopatia cuffia | Terapia manuale di spalla e rachide | JOSPT-CUFFIA | racc. 26 | B |
+| Tendinopatia calcifica | Terapie fisiche: onde d'urto o laser | JOSPT-CUFFIA | racc. 30 (onde d'urto), 31 (laser); non nella forma non calcifica (racc. 29) | C, C |
 | Lesione cuffia | Stesse voci della tendinopatia | JOSPT-CUFFIA | ambito: tendinopatie e lesioni **parziali** | come sopra |
 | Lesione cuffia | Lesione a tutto spessore | — | esclusa dalla linea guida letta | **da validare** |
 | Lesione cuffia | Recupero dell'articolarità; deltoide | — | non trovati | **da validare** |
@@ -38,6 +39,8 @@ I testi copiati non contengono una riga di precauzioni.
 | Capsulite alta | Educazione, posizioni di comfort, mobilizzazioni a bassa intensità nel range non doloroso, esercizi passivi e attivo-assistiti senza dolore | JOSPT-CAPS | componente 4 | — |
 | Capsulite moderata | Mobilizzazioni progressive, stretching lieve, rinforzo, attività funzionali di base | JOSPT-CAPS | componente 4 (testo) | — |
 | Capsulite bassa | Stretching progressivo, rinforzo contro resistenza, attività più impegnative | JOSPT-CAPS | componente 4 (testo) | — |
+| Capsulite alta | Terapie fisiche: calore o elettrostimolazione per il dolore | JOSPT-CAPS | componente 4, irritabilità alta | — |
+| Capsulite | Terapie fisiche: onde corte, ultrasuoni o elettrostimolazione con gli esercizi | JOSPT-CAPS | intervention, modalities | debole |
 | Capsulite | Mobilizzazioni gleno-omerali | JOSPT-CAPS | intervention, joint mobilization | debole |
 | Lombalgia acuta | Educazione attiva, decorso favorevole, restare attivi | JOSPT-LBP; NICE-NG59 1.2.1 | education acute | B |
 | Lombalgia acuta | Esercizio con attivazione specifica del tronco | JOSPT-LBP | exercise acute | C |
@@ -54,7 +57,6 @@ I testi copiati non contengono una riga di precauzioni.
 | Meniscopatia | Articolarità progressiva supervisionata, rinforzo di ginocchio e anca, allenamento neuromuscolare | JOSPT-MEN | therapeutic exercises (vale anche per lesioni non operate) | B |
 | Meniscopatia | Programma a domicilio con istruzioni | JOSPT-MEN | supervised rehabilitation (dopo meniscectomia) | B |
 | Dopo meniscectomia | Articolarità precoce attiva e passiva | JOSPT-MEN | progressive knee motion | B |
-| Dopo meniscectomia | Elettrostimolazione o biofeedback del quadricipite | JOSPT-MEN | NMES/biofeedback | B |
 | Gonartrosi | Rinforzo locale ed esercizio aerobico adattati; sedute supervisionate | NICE-NG226 1.3.1, 1.3.2 | — | offer; consider |
 | Gonartrosi | Il dolore può aumentare all'inizio; la costanza dà i benefici | NICE-NG226 1.3.3 | — | — |
 | Gonartrosi | Terapia manuale solo con l'esercizio | NICE-NG226 1.3.6 | — | consider |
@@ -67,46 +69,12 @@ I testi copiati non contengono una riga di precauzioni.
 | Protesi ginocchio/anca | Esercizi a domicilio, attività quotidiane, mobilizzazione | NICE-NG157 1.10.1, 1.10.2, 1.10.4 | — | should |
 | Protesi ginocchio/anca | Articolarità, rinforzo, passo ed equilibrio (dettaglio) | — | linea guida specifica non aperta | **da validare** |
 | Distorsione acuta | Carico progressivo con tutore o taping | JOSPT-CAV | protection and optimal loading | A |
+| Dopo meniscectomia | Terapie fisiche: elettrostimolazione o biofeedback per il quadricipite | JOSPT-MEN | NMES/biofeedback dopo intervento al menisco | B |
 | Distorsione acuta | Mobilità attiva protetta, stretching, neuromuscolare, equilibrio, in palestra e a domicilio | JOSPT-CAV | therapeutic exercise | A |
 | Distorsione acuta | Terapia manuale nel range non doloroso: drenaggio, tessuti molli, mobilizzazioni | JOSPT-CAV | manual therapy | A |
 | Distorsione acuta | Ghiaccio intermittente con l'esercizio | JOSPT-CAV | cryotherapy | C |
+| Distorsione acuta | Terapie fisiche: onde corte pulsate per l'edema; laser a bassa intensità per il dolore iniziale | JOSPT-CAV | physical agents: diathermy, low-level laser | C, C |
 | Distorsione acuta | Ritorno graduale a lavoro e sport | JOSPT-CAV | occupational and sports-related training | B |
 | Instabilità cronica | Esercizio propriocettivo e neuromuscolare | JOSPT-CAV | CAI therapeutic exercise | A |
 | Instabilità cronica | Mobilizzazioni e mobilizzazioni con movimento per la flessione dorsale | JOSPT-CAV | CAI manual therapy | A |
 | Instabilità cronica | Equilibrio combinato con terapia manuale | JOSPT-CAV | CAI combined | B |
-
-## Frasi delle sezioni a lato (non copiate)
-
-| Quadro | Frase | Fonte | Sezione | Grado |
-|---|---|---|---|---|
-| Spalla | Segnali d'allarme: deformità, febbre o brividi, cause cardiovascolari o viscerali, tumore | JOSPT-CUFFIA | racc. 4 | F |
-| Spalla | Inviare se dolore o disabilità gravi dopo 12 settimane | JOSPT-CUFFIA | racc. 14 | F |
-| Spalla | Imaging solo dopo 12 settimane senza miglioramento | JOSPT-CUFFIA | racc. 10 | F |
-| Spalla | Infiltrazione: possibile (B), non come primo trattamento (C) | JOSPT-CUFFIA | racc. 19 | B, C |
-| Spalla | Lavaggio ecoguidato nella calcifica che resiste al primo trattamento | JOSPT-CUFFIA | racc. 21 | B |
-| Spalla | Onde d'urto: no nella non calcifica, possibili nella calcifica | JOSPT-CUFFIA | racc. 29-30 | C, C |
-| Lesione cuffia | Perdita di forza che peggiora | — | — | **da validare** |
-| Capsulite | Infiltrazione più esercizi meglio a 4-6 settimane | JOSPT-CAPS | corticosteroid injections | forte |
-| Capsulite | Rischio in diabete e tiroide | JOSPT-CAPS | risk factors | moderata |
-| Capsulite | Terapie fisiche ammesse insieme agli esercizi | JOSPT-CAPS | modalities | debole |
-| Capsulite | Altra diagnosi se il quadro non torna o non migliora | JOSPT-CAPS | differential diagnosis | opinione di esperti |
-| Lombalgia | Sintomi nuovi; tumore, infezione, trauma, malattia infiammatoria | NICE-NG59 1.1.1 | — | — |
-| Lombalgia | Radicolopatia che non migliora: valutazione chirurgica | NICE-NG59 1.3.8 | — | consider |
-| Lombalgia | Sindrome della cauda equina, deficit motorio che peggiora | — | non presente nelle parti lette | **da validare** |
-| Lombalgia | STarT Back; imaging non di routine | NICE-NG59 1.1.2-1.1.4 | — | — |
-| Menisco | Blocco, versamento ricorrente, febbre o ferita arrossata | — | — | **da validare** |
-| Artrosi | Torna se la terapia non funziona nel tempo concordato | NICE-NG226 1.5.3 | — | — |
-| Artrosi | Valutare la protesi se i sintomi pesano molto | NICE-NG226 1.6.1 | — | consider |
-| Artrosi | Calo di peso 5-10%; infiltrazione 2-10 settimane; niente acido ialuronico | NICE-NG226 1.3.5, 1.4.10, 1.4.9 | — | — |
-| Coxartrosi | Tutore non come primo trattamento; terapia manuale da adattare | JOSPT-ANCA | bracing; manual therapy | F; F |
-| Protesi | Supervisionata se difficoltà nelle attività quotidiane o obiettivi non raggiunti | NICE-NG157 1.10.5 | — | offer |
-| Protesi | Febbre, ferita, polpaccio, lussazione | — | — | **da validare** |
-| Caviglia | Regole di Ottawa e di Berna per la radiografia | JOSPT-CAV | differential diagnosis | raccomandazione 2013, confermata nel 2021 |
-| Caviglia | Lesioni associate se non recupera, e invio | JOSPT-CAV | differential diagnosis CAI | raccomandazione 2021 |
-| Caviglia | Immobilizzazione fino a 10 giorni nei casi gravi | JOSPT-CAV | protection | A |
-| Caviglia | Tutore preventivo ed esercizi propriocettivi dopo il primo episodio | JOSPT-CAV | secondary prevention | A |
-| Caviglia | Elettroterapia D; onde corte pulsate C; laser C | JOSPT-CAV | physical agents | D, C, C |
-| Lombalgia | Sconsigliati: trazione, ultrasuoni, TENS, PENS, interferenziali, busti | NICE-NG59 1.2.3-1.2.12 | — | do not offer |
-| Artrosi | Sconsigliati: TENS, ultrasuoni, interferenziali, laser, onde corte, elettrostimolazione | NICE-NG226 1.3.9 | — | do not offer |
-| Spalla | Ultrasuoni terapeutici sconsigliati | JOSPT-CUFFIA | racc. 32-33 | C, B |
-| Caviglia | Ultrasuoni sconsigliati nella distorsione acuta | JOSPT-CAV | ultrasound | A |
